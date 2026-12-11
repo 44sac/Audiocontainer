@@ -1,1 +1,126 @@
 # Audiocontainer
+
+Eigenständiger Radio-Dienst für Proxmox. Ein Monkeyboard empfängt DAB+, ein Stereo-Line-In digitalisiert das analoge Signal und FFmpeg liefert MP3 an Icecast. Der Dienst bietet fünf Programmplätze, einen gemeinsamen Player und eine API für die spätere Einbindung in Lesezeichen.
+
+Ein physischer Empfänger liefert ein gemeinsames Programm. Eine Umschaltung wirkt auf alle Zuhörer. Die Anwendung Lesezeichen bleibt separat.
+
+## Als Docker-Container starten
+
+Docker baut ein Image mit Node.js, FFmpeg, ALSA-Werkzeugen und Icecast. Der Demomodus benötigt weder USB noch ALSA-Geräte. Der Hardwarebetrieb verwendet denselben Container und übergibt die Geräte über eine zusätzliche Compose-Datei.
+
+    git clone https://github.com/44sac/Audiocontainer.git
+    cd Audiocontainer
+
+### Docker-Demo
+
+Im Projektordner auf einem Linux-Rechner mit Docker und Compose v2 starten.
+
+    docker compose up -d --build
+    curl -fsS http://127.0.0.1:9910/api/health
+
+Die Testseite liegt unter [http://127.0.0.1:9910/](http://127.0.0.1:9910/). Durch Antippen der fünf Kacheln werden Testtöne abgespielt.
+
+### Docker mit Monkeyboard an USB 1-1
+
+1. Stelle sicher, dass der **Docker-Host** das Monkeyboard als `/dev/ttyACM0` und das USB-Audiointerface unter `/dev/snd` erkennt. Läuft Docker in einem Gast, müssen die Geräte zuvor dort sichtbar sein. `arecord -l` zeigt die Aufnahmegeräte. Den analogen Ausgang des Monkeyboard mit dem Stereo-Line-In verbinden.
+2. Kopiere `docker.env.example` nach `.env` und `stations.example.json` nach `stations.json`. Setze die fünf echten DAB-Indizes. Ermittle die numerischen Gerätegruppen mit `stat -c '%g %n' /dev/ttyACM0 /dev/snd/controlC*` und trage in `.env` die passenden GIDs als `RADIO_TTY_GID` und `RADIO_AUDIO_GID` ein. Trage unter `ALSA_DEVICE` die Kennung des Capture-Geräts ein, zum Beispiel `plughw:CARD=USB,DEV=0`, wenn das Interface tatsächlich so heißt.
+3. Lege unter `monkeyboard/start` einen ausführbaren Launcher für die zur Platine passende Linux-Sendersteuerung an. Der Launcher muss im Vordergrund laufen und den Steuerdienst per `exec` starten. Der Dienst muss `/dev/ttyACM0` benutzen und auf `127.0.0.1:20000` die unten beschriebene TCP-Schnittstelle anbieten. Das Verzeichnis `monkeyboard/` wird im Container unter `/opt/monkeyboard` eingebunden. Die Herstellerbibliothek und das Steuerprogramm sind getrennt zu beschaffen und müssen auf der Architektur des Docker-Hosts und mit Debian Bookworm ausführbar sein. [Monkeyboard-Linux-Pakete und TCP-Steuerprogramm](https://www.monkeyboard.org/tutorials/78-interfacing/87-raspberry-pi-linux-dab-fm-digital-radio)
+4. Lege `control.secret` mit einem zufälligen Token an. Der Containerbenutzer hat beim Standard-Docker-Betrieb UID 1000 und benötigt Lesezugriff auf diese Datei.
+
+       (umask 077; openssl rand -hex 32 > control.secret)
+       sudo chown 1000 control.secret
+       sudo chmod 0600 control.secret
+
+   Ist der Docker-Host ein anderer Rechner, setze `RADIO_PUBLISH_IP` in `.env` auf dessen private IP. Beschränke Port 9910 per Firewall auf die vorgesehenen Clients im LAN. Icecast und die Sendersteuerung bleiben im Container auf Loopback. Das Steuerungs-Token wird in der Testseite bei der Senderwahl verwendet.
+
+5. Starte den Hardwarebetrieb.
+
+       docker compose -f compose.yaml -f compose.hardware.yaml config --quiet
+       docker compose -f compose.yaml -f compose.hardware.yaml up -d --build
+       docker compose -f compose.yaml -f compose.hardware.yaml logs -f
+
+Die Testseite erreichst du unter `http://<DOCKER-HOST>:9910/`. Sobald ein Programm gewählt ist und FFmpeg Audio liefert, steht der Stream unter `/radio/live.mp3` bereit. Der Container-Healthcheck prüft den API-Dienst. Für die Funktionsprüfung muss ein Programm tatsächlich hörbar sein.
+
+### Raspberry Pi Pico mit Weeb Labs DSPi als Aufnahmegerät
+
+Das analoge Stereosignal vom Monkeyboard geht in einen **externen Stereo-I²S-ADC**. Der ADC liefert digitale Audiodaten an DSPi auf dem Pico. Weeb Labs beschreibt die Verdrahtung eines PCM1808 für den **Pico 2**. Beim ursprünglichen Pico gelten dessen Pinbelegung und Clock-Einstellungen. Die Eingangs- und Ausgangsoptionen hängen vom Board und der Firmware ab. [DSPi-Dokumentation und Verdrahtung](https://github.com/WeebLabs/DSPi)
+
+1. DSPi für das vorhandene Pico-Modell mit `-DDSPI_LOOPBACK=ON` bauen und flashen. Die Standard-Firmware stellt dem Host keinen USB-Aufnahmeeingang bereit.
+2. In DSPi Console **I²S** als Eingang wählen und die gewünschten Kanäle auf **Output Slot 0** routen. Dieses Stereopaar wird im Loopback-Build über USB aufgenommen. ADC und DSPi auf **48 kHz** konfigurieren.
+3. Am Docker-Host mit `arecord -l` den Capture-Eintrag suchen und eine Stereo-Probeaufnahme machen. Für den gewählten ALSA-Namen in `.env` setzen: `ALSA_DEVICE=plughw:CARD=<ALSA-ID>,DEV=<GERÄT>`, `ALSA_CAPTURE_CHANNELS=2` und `ALSA_STEREO_PAIR=1`. Für die numerische Audiogruppe den zum Pico gehörenden Gerätenamen unter `/dev/snd` verwenden.
+
+Mehrere physische Eingänge können auf DSPi-Seite auswählbar sein. Der Loopback-Build überträgt zum Host trotzdem nur **Slot 0 mit zwei Kanälen**. Sollen zusätzliche Eingangspaare unabhängig in Linux ankommen, ist ein Mehrkanal-Capture-Gerät nötig. Eine Pico-Option ist [Weeb Labs Picorder](https://weeblabs.dev/store/picorder/) mit geeigneten externen ADCs. Bei einem ALSA-Gerät mit vier, sechs oder acht Kanälen kann Audiocontainer über `ALSA_CAPTURE_CHANNELS` die Kanalzahl und über `ALSA_STEREO_PAIR` das zu streamende Paar auswählen. Beispiel für Kanäle 3/4: `ALSA_CAPTURE_CHANNELS=4`, `ALSA_STEREO_PAIR=2`. Der Container liefert weiterhin einen Stereostream. Die fünf Kacheln wählen DAB-Programme.
+
+## Ohne Hardware ausprobieren
+
+Mit Node.js 24 im Projektordner starten. Der Demomodus erzeugt fünf verschiedene kurze Testtöne.
+
+Linux:
+
+    RADIO_MODE=demo node server.mjs
+
+PowerShell:
+
+    $env:RADIO_MODE = 'demo'
+    node server.mjs
+
+Danach [http://127.0.0.1:9910/](http://127.0.0.1:9910/) öffnen. Der Demomodus braucht weder FFmpeg noch Internet, Icecast oder das Monkeyboard. Die Testtöne sind WAV-Dateien. Der Hardwarebetrieb liefert dagegen einen fortlaufenden MP3-Stream.
+
+## Hardware im Debian-LXC in Betrieb nehmen
+
+1. Das Monkeyboard per USB an den Proxmox-Host anschließen. Den analogen 3,5-mm-Stereoausgang mit einem Stereo-Line-In verbinden. Verwende bei einem externen USB-Audiointerface dessen Line-Eingang.
+2. Die serielle Schnittstelle des Boards sowie die nötigen ALSA-Geräteknoten für Aufnahme und Steuerung in den eigenen, unprivilegierten LXC durchreichen. Für den Anschluss des Monkeyboard siehe [USB-Port 1-1 zuordnen](#usb-port-1-1-zuordnen). Bei Bedarf die passenden UID-, GID- und Mode-Werte im Proxmox-Geräte-Passthrough setzen. [Proxmox-Geräteoptionen](https://github.com/proxmox/pve-docs/blob/master/generated/pct.conf.5-opts.adoc)
+3. Im LXC Node.js 24, FFmpeg mit `libmp3lame`, Icecast2 und `alsa-utils` bereitstellen. Mit `arecord -l` und einer Probeaufnahme prüfen, welches Gerät echten Zweikanalton liefert. Das Gerät als `ALSA_DEVICE` eintragen. Im Beispiel wird mit 48 kHz aufgenommen und mit 128 kbit/s Stereo codiert.
+4. Die zur Board-Variante passende Linux-Bibliothek und den dauerhaft laufenden TCP-Steuerdienst einrichten. Der Adapter erwartet das vom Hersteller dokumentierte Format des verlinkten netzwerkfähigen Steuerprogramms. Es erhält auf Loopback-Port 20000 einen Dezimalindex mit Zeilenende. Dieser Dienst allein öffnet die Hardware-Schnittstelle. Er muss das Board initialisieren, den Sendersuchlauf bzw. die Senderdatenbank bereitstellen, die Ausgangslautstärke setzen und Stereo aktivieren. Vor dem App-Start mit einem bekannten Index prüfen, ob der passende Sender tatsächlich am Line-Out hörbar ist. Der Hersteller unterscheidet mehrere Pakete und weist auf Timing-Probleme in virtuellen Maschinen hin. Der genaue Linux-Treiber und das Verhalten im LXC müssen anhand deiner Platine geprüft werden. [Monkeyboard-Anleitung und Linux-Pakete](https://www.monkeyboard.org/tutorials/78-interfacing/87-raspberry-pi-linux-dab-fm-digital-radio)
+5. `stations.example.json` nach `stations.json` kopieren. Für jeden der fünf Plätze den gewünschten Anzeigenamen und den tatsächlichen DAB-Index aus der Senderliste eintragen. Die Beispiel-Indizes sind Platzhalter. Nach einem neuen Sendersuchlauf die Zuordnung prüfen.
+
+Der API-Status `sent` bedeutet, dass der Steuerdienst verbunden war und der Befehl abgeschickt wurde. Falls dein Steuerdienst eine eindeutige Erfolgsmeldung liefert, lege einen passenden regulären Ausdruck in `MONKEYBOARD_TUNE_ACK` fest. Dann meldet die API bei dieser Antwort `acknowledged`. Eine Antwort bestätigt die Steuerung. Ob Audio anliegt, prüfst du am Stream.
+
+### USB-Port 1-1 zuordnen
+
+Am **Proxmox-Host** gehören Anschlusstopologie und Gerätename zusammen. Den zu `1-1` gehörenden seriellen Geräteknoten kannst du so ermitteln.
+
+```sh
+for dev in /dev/ttyACM* /dev/ttyUSB*; do
+    [ -c "$dev" ] || continue
+    device_path=$(udevadm info --query=path --name="$dev") || continue
+    case "$device_path" in
+        */1-1/1-1:*) printf '%s  %s\n' "$dev" "$device_path" ;;
+    esac
+done
+pct list
+```
+
+Wähle anhand der Ausgabe den Geräteknoten und die ID des Audio-LXC. Wenn zum Beispiel `/dev/ttyACM0` und CT-ID `123` passen, prüfe zuerst mit `pct config 123`, ob `dev0` frei ist. Den Knoten kannst du dann mit `pct set 123 -dev0 path=/dev/ttyACM0` zuordnen. Prüf nach dem LXC-Neustart mit `pct exec 123 -- ls -l /dev/ttyACM0`, ob der Knoten vorhanden ist, und gib dem Benutzer des Monkeyboard-Steuerdienstes Zugriff über die passende Gerätegruppe. Verwende den gefundenen Knoten in dessen Konfiguration. Wenn sich der TTY-Name nach dem Umstecken geändert hat, prüfe die Zuordnung erneut.
+
+Der USB-Anschluss dient der Sendersteuerung. Für die Stereoaufnahme braucht der LXC zusätzlich den ALSA-Knoten des Line-In.
+
+## Dienste installieren
+
+Beispiel für einen Debian-LXC mit systemd. Das Projekt nach `/opt/audiocontainer` kopieren und erforderlichenfalls den Node-Pfad in der Unit anpassen.
+
+    sudo useradd --system --no-create-home --shell /usr/sbin/nologin audiocontainer
+    sudo install -d -m 0750 -o root -g audiocontainer /etc/audiocontainer
+    sudo install -m 0640 -o root -g audiocontainer deploy/radio.env.example /etc/audiocontainer/radio.env
+
+In `/etc/audiocontainer/radio.env` insbesondere den ALSA-Gerätenamen anpassen. Icecast2 in seiner Paketkonfiguration auf Loopback und Port 8000 binden. Quell- und Admin-Passwörter setzen. Das Quellpasswort für den Benutzer `source` zusätzlich in `/etc/audiocontainer/source.secret` hinterlegen, Eigentümer `root:audiocontainer`, Dateimodus 0640. Icecast und den Monkeyboard-Steuerdienst im LXC halten. [Icecast-Grundeinrichtung](https://icecast.org/docs/icecast-trunk/basic_setup/)
+
+    sudo install -m 0644 deploy/audiocontainer*.service /etc/systemd/system/
+    sudo systemctl daemon-reload
+    sudo systemctl enable --now icecast2 audiocontainer audiocontainer-capture
+    curl -fsS http://127.0.0.1:9910/api/health
+
+Die Aufnahme benötigt den nötigen Zugriff auf das ALSA-Gerät. Meldungen der Dienste lassen sich mit `journalctl -u audiocontainer -u audiocontainer-capture -u icecast2` prüfen. Der Healthcheck bestätigt den gestarteten API-Dienst. Den vollständigen Pfad prüfst du durch Senderwahl und Wiedergabe.
+
+## Schnittstelle für Lesezeichen
+
+| Anfrage | Ergebnis |
+|---|---|
+| `GET /api/radio/stations` | Fünf IDs und Anzeigenamen für die Kacheln |
+| `POST /api/radio/station` mit `{"id":"p1"}` | Wechselt das Programm und meldet den Status |
+| `GET /api/radio/status` | Programmplatz, Status des Steuerbefehls und Stream-Pfad |
+| `GET /radio/live.mp3` | Gemeinsamer MP3-Stream im Hardwarebetrieb |
+
+Die API bindet standardmäßig an Loopback. Für die spätere Kopplung an Lesezeichen eine private LXC-Adresse in `RADIO_BIND` und den Pfad zu einem zufälligen Token in `RADIO_TOKEN_FILE` setzen. Der Server verlangt für den Senderwechsel dann den Header `Authorization: Bearer …`. Der spätere Lesezeichen-Proxy soll das Token serverseitig setzen. Den API-Port per LXC-Firewall auf den Lesezeichen-Server beschränken. Die Stream- und Statusabrufe haben keinen eigenen Token-Schutz.
+
+Im Menü **„Im Auto“** kann Lesezeichen die fünf Kacheln unter **BLACK CAT** rendern und nach dem Antippen den gemeinsamen Stream laden. Die API und den Stream über feste Pfade derselben App-Adresse weiterreichen. Die Wiedergabe am Tesla zuerst im Stand testen. Dieses Projekt enthält die eigenständige Testseite. Die Integration in Lesezeichen ist noch separat umzusetzen.

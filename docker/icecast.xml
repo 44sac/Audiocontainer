@@ -1,0 +1,31 @@
+<icecast>
+    <location>Audiocontainer</location>
+    <admin>localhost</admin>
+    <hostname>localhost</hostname>
+    <limits>
+        <clients>12</clients>
+        <sources>1</sources>
+        <burst-on-connect>0</burst-on-connect>
+    </limits>
+    <authentication>
+        <source-password>__SOURCE_PASSWORD__</source-password>
+        <relay-password>__RELAY_PASSWORD__</relay-password>
+        <admin-user>admin</admin-user>
+        <admin-password>__ADMIN_PASSWORD__</admin-password>
+    </authentication>
+    <listen-socket>
+        <port>8000</port>
+        <bind-address>127.0.0.1</bind-address>
+    </listen-socket>
+    <paths>
+        <basedir>/usr/share/icecast2</basedir>
+        <logdir>__RUNTIME_DIR__</logdir>
+        <webroot>/usr/share/icecast2/web</webroot>
+        <adminroot>/usr/share/icecast2/admin</adminroot>
+    </paths>
+    <logging>
+        <accesslog>-</accesslog>
+        <errorlog>-</errorlog>
+        <loglevel>2</loglevel>
+    </logging>
+</icecast>

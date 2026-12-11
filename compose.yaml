@@ -1,0 +1,9 @@
+services:
+  audiocontainer:
+    build: .
+    init: true
+    restart: unless-stopped
+    environment:
+      RADIO_MODE: demo
+    ports:
+      - "${RADIO_PUBLISH_IP:-127.0.0.1}:9910:9910"

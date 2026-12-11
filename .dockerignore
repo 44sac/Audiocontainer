@@ -1,0 +1,11 @@
+*
+!server.mjs
+!receiver.mjs
+!stations.example.json
+!public/
+!public/**
+!deploy/
+!deploy/capture.sh
+!docker/
+!docker/entrypoint.mjs
+!docker/icecast.xml

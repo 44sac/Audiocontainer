@@ -1,0 +1,18 @@
+[Unit]
+Description=Audiocontainer Stereoaufnahme und MP3-Encoding
+After=icecast2.service sound.target
+Wants=icecast2.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=audiocontainer
+SupplementaryGroups=audio
+EnvironmentFile=/etc/audiocontainer/radio.env
+ExecStart=/bin/sh /opt/audiocontainer/deploy/capture.sh
+Restart=always
+RestartSec=5s
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

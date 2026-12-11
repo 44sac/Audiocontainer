@@ -1,0 +1,16 @@
+[Unit]
+Description=Audiocontainer Radio-API
+After=network.target
+
+[Service]
+Type=simple
+User=audiocontainer
+WorkingDirectory=/opt/audiocontainer
+EnvironmentFile=/etc/audiocontainer/radio.env
+ExecStart=/usr/bin/node /opt/audiocontainer/server.mjs
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
