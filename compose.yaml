@@ -1,6 +1,7 @@
 services:
   audiocontainer:
-    build: .
+    build:
+      context: .
     init: true
     restart: unless-stopped
     environment:

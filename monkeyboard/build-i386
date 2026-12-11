@@ -1,0 +1,46 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 2 ]; then
+    echo 'Aufruf: sh monkeyboard/build-i386 PFAD/ZUM/68070_Keystone_DAB.zip PFAD/ZUM/UBUNTU-BOARDPAKET.tgz' >&2
+    exit 2
+fi
+
+base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+source_dir=$(CDPATH= cd -- "$(dirname -- "$1")" && pwd)
+library_dir=$(CDPATH= cd -- "$(dirname -- "$2")" && pwd)
+source=$source_dir/$(basename -- "$1")
+library=$library_dir/$(basename -- "$2")
+
+architecture=$(docker info --format '{{.Architecture}}')
+case "$architecture" in
+    x86_64 | amd64) ;;
+    *)
+        echo 'Dieser Build ist für einen x86_64-Docker-Host und die i386-Herstellerbibliothek vorgesehen.' >&2
+        exit 1
+        ;;
+esac
+
+docker run --rm --platform linux/amd64 \
+    --mount "type=bind,src=$base,dst=/out" \
+    --mount "type=bind,src=$source,dst=/input-control.zip,readonly" \
+    --mount "type=bind,src=$library,dst=/input-board.tgz,readonly" \
+    debian:bookworm-slim sh -eu -c '
+        dpkg --add-architecture i386
+        apt-get update
+        apt-get install -y --no-install-recommends g++-multilib libstdc++6:i386 patch unzip
+        work=$(mktemp -d)
+        cd "$work"
+        unzip -q /input-control.zip Keystone_DAB.c KeyStoneCOMM.h mot.h datatype.h
+        patch --batch --forward -p0 < /out/Keystone_DAB.patch
+        tar -xOzf /input-board.tgz keystonecomm/KeyStoneCOMM/libkeystonecomm.so.1.0 > libkeystonecomm.so
+        g++ -m32 -Wall Keystone_DAB.c -L. -lkeystonecomm -o Keystone_DAB
+        LD_LIBRARY_PATH=. ldd -r ./Keystone_DAB > dependencies.txt 2>&1
+        cat dependencies.txt
+        if grep -Eq "not found|undefined symbol" dependencies.txt; then exit 1; fi
+        install -d /out/runtime
+        install -m 0644 libkeystonecomm.so /out/runtime/libkeystonecomm.so
+        install -m 0755 Keystone_DAB /out/runtime/Keystone_DAB
+    '
+
+chmod +x "$base/start"

@@ -1,5 +1,8 @@
 services:
   audiocontainer:
+    build:
+      args:
+        MONKEYBOARD_I386_RUNTIME: "1"
     environment:
       RADIO_MODE: hardware
       RADIO_STATIONS: /run/radio/stations.json
@@ -8,7 +11,7 @@ services:
       ALSA_CAPTURE_CHANNELS: "${ALSA_CAPTURE_CHANNELS:-2}"
       ALSA_STEREO_PAIR: "${ALSA_STEREO_PAIR:-1}"
       MONKEYBOARD_PORT: "20000"
-      MONKEYBOARD_TUNE_ACK: "${MONKEYBOARD_TUNE_ACK:-}"
+      MONKEYBOARD_TUNE_ACK: "${MONKEYBOARD_TUNE_ACK-^OK [0-9]+}"
     devices:
       - "${RADIO_TTY:-/dev/ttyACM0}:/dev/ttyACM0:rw"
       - "/dev/snd:/dev/snd:rw"

@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+runtime=$base/runtime
+
+if [ ! -x "$runtime/Keystone_DAB" ] || [ ! -r "$runtime/libkeystonecomm.so" ]; then
+    echo 'Monkeyboard: Keystone_DAB oder libkeystonecomm.so fehlt. Siehe monkeyboard/README.md.' >&2
+    exit 1
+fi
+
+if [ ! -c /dev/ttyACM0 ] || [ ! -r /dev/ttyACM0 ] || [ ! -w /dev/ttyACM0 ]; then
+    echo 'Monkeyboard: /dev/ttyACM0 fehlt oder ist nicht les- und schreibbar.' >&2
+    exit 1
+fi
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/monkeyboard.XXXXXX")
+cd "$work"
+printf 'Monkeyboard: Senderliste unter %s/list.txt\n' "$work" >&2
+export LD_LIBRARY_PATH="$runtime${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "$runtime/Keystone_DAB" 1 20000

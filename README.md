@@ -29,11 +29,11 @@ Der Standard bindet Port 9910 an die Loopback-Adresse des Docker-Hosts. Für den
 
 Erwartet wird `{"ok":true,"mode":"demo"}` oder im Hardwarebetrieb `{"ok":true,"mode":"hardware"}`. Der Healthcheck im Dockerfile läuft **im Container** und nutzt dort `127.0.0.1:9910`.
 
-### Docker mit Monkeyboard an USB 1-1
+### Docker mit Monkeyboard DAB Pro an USB 1-1
 
 1. Stelle sicher, dass der **Docker-Host** das Monkeyboard als `/dev/ttyACM0` und die **TerraTec AUREON 5.1 USB MKII** als ALSA-Aufnahmegerät erkennt. Läuft Docker in einem Gast, müssen beide Geräte zuvor dort sichtbar sein. Verbinde den analogen Monkeyboard-Ausgang mit dem Stereo-Line-In der TerraTec und prüfe das Signal wie unten beschrieben.
 2. Kopiere `docker.env.example` nach `.env` und `stations.example.json` nach `stations.json`. Setze die fünf echten DAB-Indizes. Ermittle die numerischen Gerätegruppen mit `stat -c '%g %n' /dev/ttyACM0 /dev/snd/controlC* /dev/snd/pcm*c` und trage in `.env` die passenden GIDs als `RADIO_TTY_GID` und `RADIO_AUDIO_GID` ein. Verwende für `ALSA_DEVICE` dieselbe TerraTec-Kennung wie bei der erfolgreichen Probeaufnahme.
-3. Lege unter `monkeyboard/start` einen ausführbaren Launcher für die zur Platine passende Linux-Sendersteuerung an. Der Launcher muss im Vordergrund laufen und den Steuerdienst per `exec` starten. Der Dienst muss `/dev/ttyACM0` benutzen und auf `127.0.0.1:20000` die unten beschriebene TCP-Schnittstelle anbieten. Das Verzeichnis `monkeyboard/` wird im Container unter `/opt/monkeyboard` eingebunden. Die Herstellerbibliothek und das Steuerprogramm sind getrennt zu beschaffen und müssen auf der Architektur des Docker-Hosts und mit Debian Bookworm ausführbar sein. [Monkeyboard-Linux-Pakete und TCP-Steuerprogramm](https://www.monkeyboard.org/tutorials/78-interfacing/87-raspberry-pi-linux-dab-fm-digital-radio)
+3. Baue die Sendersteuerung für **DAB Pro** mit der Herstellerbibliothek `ubuntupc_keystone.tgz`. Die Downloads und den Build-Befehl findest du in der [Monkeyboard-Anleitung](monkeyboard/README.md). Der Launcher `monkeyboard/start` wird über `/opt/monkeyboard` eingebunden.
 4. Lege `control.secret` mit einem zufälligen Token an. Der Containerbenutzer hat beim Standard-Docker-Betrieb UID 1000 und benötigt Lesezugriff auf diese Datei.
 
        (umask 077; openssl rand -hex 32 > control.secret)

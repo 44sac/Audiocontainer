@@ -1,6 +1,12 @@
 FROM node:24-bookworm-slim
+ARG MONKEYBOARD_I386_RUNTIME=0
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg icecast2 alsa-utils \
+    && if [ "$MONKEYBOARD_I386_RUNTIME" = 1 ] && [ "$(dpkg --print-architecture)" = amd64 ]; then \
+        dpkg --add-architecture i386 \
+        && apt-get update \
+        && apt-get install -y --no-install-recommends libc6:i386 libstdc++6:i386; \
+    fi \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
