@@ -11,7 +11,17 @@ Für die **DAB-Pro-Platine** brauchst du den Quellcode des TCP-Steuerprogramms u
 | [68070_Keystone_DAB.zip](https://www.monkeyboard.org/images/products/dab_fm/68070_Keystone_DAB.zip) | Quellcode des TCP-Steuerprogramms |
 | [ubuntupc_keystone.tgz](https://www.monkeyboard.org/images/products/dab_fm/ubuntupc_keystone.tgz) | Bibliothek für DAB Pro |
 
-Führe den Build im Projektordner auf dem Linux-Docker-Host aus und passe die Pfade an den Speicherort der Downloads an. Halte den Hardware-Container an, falls er bereits mit diesen Dateien läuft.
+Lade die beiden Archive auf dem Linux-Docker-Host mit `curl` nach `~/Downloads`.
+
+```bash
+mkdir -p "$HOME/Downloads"
+curl -fL -o "$HOME/Downloads/68070_Keystone_DAB.zip" \
+  https://www.monkeyboard.org/images/products/dab_fm/68070_Keystone_DAB.zip
+curl -fL -o "$HOME/Downloads/ubuntupc_keystone.tgz" \
+  https://www.monkeyboard.org/images/products/dab_fm/ubuntupc_keystone.tgz
+```
+
+Führe den Build im Projektordner auf dem Linux-Docker-Host aus. Halte den Hardware-Container an, falls er bereits mit diesen Dateien läuft.
 
 ```bash
 sh monkeyboard/build-i386 ~/Downloads/68070_Keystone_DAB.zip ~/Downloads/ubuntupc_keystone.tgz
