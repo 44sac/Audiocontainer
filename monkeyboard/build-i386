@@ -25,16 +25,23 @@ docker run --rm --platform linux/amd64 \
     --mount "type=bind,src=$base,dst=/out" \
     --mount "type=bind,src=$source,dst=/input-control.zip,readonly" \
     --mount "type=bind,src=$library,dst=/input-board.tgz,readonly" \
+    --env DEBIAN_FRONTEND=noninteractive \
     debian:bookworm-slim sh -eu -c '
         dpkg --add-architecture i386
         apt-get update
         apt-get install -y --no-install-recommends g++-multilib libstdc++6:i386 patch unzip
         work=$(mktemp -d)
         cd "$work"
-        unzip -q /input-control.zip Keystone_DAB.c KeyStoneCOMM.h mot.h datatype.h
+        unzip -q /input-control.zip Keystone_DAB.c
         patch --batch --forward -p0 < /out/Keystone_DAB.patch
-        tar -xOzf /input-board.tgz keystonecomm/KeyStoneCOMM/libkeystonecomm.so.1.0 > libkeystonecomm.so
-        g++ -m32 -Wall Keystone_DAB.c -L. -lkeystonecomm -o Keystone_DAB
+        # The headers shipped with the board library declare its C linkage.
+        tar -xzf /input-board.tgz \
+            keystonecomm/KeyStoneCOMM/KeyStoneCOMM.h \
+            keystonecomm/KSDeviceLibrary/mot.h \
+            keystonecomm/KSDeviceLibrary/datatype.h \
+            keystonecomm/KeyStoneCOMM/libkeystonecomm.so.1.0
+        ln -s keystonecomm/KeyStoneCOMM/libkeystonecomm.so.1.0 libkeystonecomm.so
+        g++ -m32 -Wall -Ikeystonecomm/KeyStoneCOMM Keystone_DAB.c -L. -lkeystonecomm -o Keystone_DAB
         LD_LIBRARY_PATH=. ldd -r ./Keystone_DAB > dependencies.txt 2>&1
         cat dependencies.txt
         if grep -Eq "not found|undefined symbol" dependencies.txt; then exit 1; fi
