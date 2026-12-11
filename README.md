@@ -22,8 +22,8 @@ Die Testseite liegt unter [http://127.0.0.1:9910/](http://127.0.0.1:9910/). Durc
 
 ### Docker mit Monkeyboard an USB 1-1
 
-1. Stelle sicher, dass der **Docker-Host** das Monkeyboard als `/dev/ttyACM0` und das USB-Audiointerface unter `/dev/snd` erkennt. Läuft Docker in einem Gast, müssen die Geräte zuvor dort sichtbar sein. `arecord -l` zeigt die Aufnahmegeräte. Den analogen Ausgang des Monkeyboard mit dem Stereo-Line-In verbinden.
-2. Kopiere `docker.env.example` nach `.env` und `stations.example.json` nach `stations.json`. Setze die fünf echten DAB-Indizes. Ermittle die numerischen Gerätegruppen mit `stat -c '%g %n' /dev/ttyACM0 /dev/snd/controlC*` und trage in `.env` die passenden GIDs als `RADIO_TTY_GID` und `RADIO_AUDIO_GID` ein. Trage unter `ALSA_DEVICE` die Kennung des Capture-Geräts ein, zum Beispiel `plughw:CARD=USB,DEV=0`, wenn das Interface tatsächlich so heißt.
+1. Stelle sicher, dass der **Docker-Host** das Monkeyboard als `/dev/ttyACM0` und die **TerraTec AUREON 5.1 USB MKII** als ALSA-Aufnahmegerät erkennt. Läuft Docker in einem Gast, müssen beide Geräte zuvor dort sichtbar sein. Verbinde den analogen Monkeyboard-Ausgang mit dem Stereo-Line-In der TerraTec und prüfe das Signal wie unten beschrieben.
+2. Kopiere `docker.env.example` nach `.env` und `stations.example.json` nach `stations.json`. Setze die fünf echten DAB-Indizes. Ermittle die numerischen Gerätegruppen mit `stat -c '%g %n' /dev/ttyACM0 /dev/snd/controlC* /dev/snd/pcm*c` und trage in `.env` die passenden GIDs als `RADIO_TTY_GID` und `RADIO_AUDIO_GID` ein. Verwende für `ALSA_DEVICE` dieselbe TerraTec-Kennung wie bei der erfolgreichen Probeaufnahme.
 3. Lege unter `monkeyboard/start` einen ausführbaren Launcher für die zur Platine passende Linux-Sendersteuerung an. Der Launcher muss im Vordergrund laufen und den Steuerdienst per `exec` starten. Der Dienst muss `/dev/ttyACM0` benutzen und auf `127.0.0.1:20000` die unten beschriebene TCP-Schnittstelle anbieten. Das Verzeichnis `monkeyboard/` wird im Container unter `/opt/monkeyboard` eingebunden. Die Herstellerbibliothek und das Steuerprogramm sind getrennt zu beschaffen und müssen auf der Architektur des Docker-Hosts und mit Debian Bookworm ausführbar sein. [Monkeyboard-Linux-Pakete und TCP-Steuerprogramm](https://www.monkeyboard.org/tutorials/78-interfacing/87-raspberry-pi-linux-dab-fm-digital-radio)
 4. Lege `control.secret` mit einem zufälligen Token an. Der Containerbenutzer hat beim Standard-Docker-Betrieb UID 1000 und benötigt Lesezugriff auf diese Datei.
 
@@ -41,15 +41,24 @@ Die Testseite liegt unter [http://127.0.0.1:9910/](http://127.0.0.1:9910/). Durc
 
 Die Testseite erreichst du unter `http://<DOCKER-HOST>:9910/`. Sobald ein Programm gewählt ist und FFmpeg Audio liefert, steht der Stream unter `/radio/live.mp3` bereit. Der Container-Healthcheck prüft den API-Dienst. Für die Funktionsprüfung muss ein Programm tatsächlich hörbar sein.
 
-### Raspberry Pi Pico mit Weeb Labs DSPi als Aufnahmegerät
+### TerraTec AUREON 5.1 USB MKII als Aufnahmegerät
 
-Das analoge Stereosignal vom Monkeyboard geht in einen **externen Stereo-I²S-ADC**. Der ADC liefert digitale Audiodaten an DSPi auf dem Pico. Weeb Labs beschreibt die Verdrahtung eines PCM1808 für den **Pico 2**. Beim ursprünglichen Pico gelten dessen Pinbelegung und Clock-Einstellungen. Die Eingangs- und Ausgangsoptionen hängen vom Board und der Firmware ab. [DSPi-Dokumentation und Verdrahtung](https://github.com/WeebLabs/DSPi)
+Verbinde den Stereoausgang des Monkeyboard per **3,5-mm-Stereokabel** mit dem **Stereo-Line-In** der TerraTec. Die Karte hat einen analogen Stereo-Eingang mit 16 Bit und unterstützt dort 48 kHz. Die 5.1-Angabe bezieht sich auf die Wiedergabe. Unter Linux wird die USB-Audiokarte von `snd_usb_audio` angesprochen. [TerraTec-Datenblatt](https://www.terratec.de/treiber/Audio/Aureon/Aureon5.1USB_MKII/TechnicalData/Aureon5.1USB_MKII_TechnicalData_DE.pdf) · [ALSA-Geräteinformationen](https://alsa.opensrc.org/Terratec_Aureon_5.1_USB_MK.2/)
 
-1. DSPi für das vorhandene Pico-Modell mit `-DDSPI_LOOPBACK=ON` bauen und flashen. Die Standard-Firmware stellt dem Host keinen USB-Aufnahmeeingang bereit.
-2. In DSPi Console **I²S** als Eingang wählen und die gewünschten Kanäle auf **Output Slot 0** routen. Dieses Stereopaar wird im Loopback-Build über USB aufgenommen. ADC und DSPi auf **48 kHz** konfigurieren.
-3. Am Docker-Host mit `arecord -l` den Capture-Eintrag suchen und eine Stereo-Probeaufnahme machen. Für den gewählten ALSA-Namen in `.env` setzen: `ALSA_DEVICE=plughw:CARD=<ALSA-ID>,DEV=<GERÄT>`, `ALSA_CAPTURE_CHANNELS=2` und `ALSA_STEREO_PAIR=1`. Für die numerische Audiogruppe den zum Pico gehörenden Gerätenamen unter `/dev/snd` verwenden.
+Ermittle die Aufnahme-Kennung auf dem Docker-Host, während die TerraTec per USB angeschlossen ist.
 
-Mehrere physische Eingänge können auf DSPi-Seite auswählbar sein. Der Loopback-Build überträgt zum Host trotzdem nur **Slot 0 mit zwei Kanälen**. Sollen zusätzliche Eingangspaare unabhängig in Linux ankommen, ist ein Mehrkanal-Capture-Gerät nötig. Eine Pico-Option ist [Weeb Labs Picorder](https://weeblabs.dev/store/picorder/) mit geeigneten externen ADCs. Bei einem ALSA-Gerät mit vier, sechs oder acht Kanälen kann Audiocontainer über `ALSA_CAPTURE_CHANNELS` die Kanalzahl und über `ALSA_STEREO_PAIR` das zu streamende Paar auswählen. Beispiel für Kanäle 3/4: `ALSA_CAPTURE_CHANNELS=4`, `ALSA_STEREO_PAIR=2`. Der Container liefert weiterhin einen Stereostream. Die fünf Kacheln wählen DAB-Programme.
+    lsusb
+    arecord -l
+
+Bei einer bekannten Revision meldet sich die Karte als USB-Gerät `0ccd:0028` und ALSA zeigt **Audio [USB Audio]**, Gerät **0**. Verwende den tatsächlich angezeigten Kartenbezeichner und die Gerätenummer. Läuft der Capture-Dienst bereits, halte ihn für die Probeaufnahme kurz an. Wähle am Monkeyboard einen hörbaren Sender und nimm zehn Sekunden in Stereo auf, zum Beispiel:
+
+    probe=$(mktemp --suffix=.wav)
+    arecord -D hw:CARD=Audio,DEV=0 -f S16_LE -r 48000 -c 2 -d 10 "$probe"
+    printf '%s\n' "$probe"
+
+Ersetze `Audio` und `0` im Befehl, falls deine Ausgabe abweicht. Falls ALSA eine Auswahl für die Aufnahmequelle anbietet, wähle **Line In** und prüfe den Aufnahmepegel mit `alsamixer -c Audio` (Capture-Ansicht über **F4**). Höre die WAV-Datei ab, bevor du den Streaming-Dienst startest.
+
+Verwende in `.env` die Kennung aus der erfolgreichen Aufnahme, zum Beispiel `ALSA_DEVICE=hw:CARD=Audio,DEV=0`. Setze `ALSA_CAPTURE_CHANNELS=2` und `ALSA_STEREO_PAIR=1`. Bei einem Wechsel von einer anderen USB-Soundkarte aktualisiere auch `RADIO_AUDIO_GID` anhand der zur TerraTec gehörenden Capture- und Control-Knoten. Die fünf Kacheln wählen weiterhin die DAB-Programme.
 
 ## Ohne Hardware ausprobieren
 
