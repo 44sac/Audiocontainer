@@ -13,12 +13,21 @@ Docker baut ein Image mit Node.js, FFmpeg, ALSA-Werkzeugen und Icecast. Der Demo
 
 ### Docker-Demo
 
-Im Projektordner auf einem Linux-Rechner mit Docker und Compose v2 starten.
+Im Projektordner auf dem Docker-Host mit Compose v2 starten.
 
     docker compose up -d --build
-    curl -fsS http://127.0.0.1:9910/api/health
+    docker compose ps
 
-Die Testseite liegt unter [http://127.0.0.1:9910/](http://127.0.0.1:9910/). Durch Antippen der fünf Kacheln werden Testtöne abgespielt.
+Der Standard bindet Port 9910 an die Loopback-Adresse des Docker-Hosts. Für den Zugriff von einem anderen PC setze bei einer neuen Installation `RADIO_PUBLISH_IP` in der lokalen `.env` auf die LAN-IP **des Docker-Hosts**, sofern du Docker-Portfreigaben verwendest. Ist der Dienst im LAN bereits erreichbar, kannst du seine bestehende Adresse direkt verwenden. Durch Antippen der fünf Kacheln werden im Demomodus Testtöne abgespielt.
+
+### Zugriff von einem anderen PC prüfen
+
+Öffne im Browser `http://<LAN-IP>:9910/` mit der tatsächlichen LAN-Adresse des Dienstes. Für den API-Test von deinem PC aus, ersetze die Beispieladresse im ersten Befehl:
+
+    radio_url=http://192.0.2.10:9910
+    curl -fsS "$radio_url/api/health"
+
+Erwartet wird `{"ok":true,"mode":"demo"}` oder im Hardwarebetrieb `{"ok":true,"mode":"hardware"}`. Der Healthcheck im Dockerfile läuft **im Container** und nutzt dort `127.0.0.1:9910`.
 
 ### Docker mit Monkeyboard an USB 1-1
 
@@ -39,7 +48,7 @@ Die Testseite liegt unter [http://127.0.0.1:9910/](http://127.0.0.1:9910/). Durc
        docker compose -f compose.yaml -f compose.hardware.yaml up -d --build
        docker compose -f compose.yaml -f compose.hardware.yaml logs -f
 
-Die Testseite erreichst du unter `http://<DOCKER-HOST>:9910/`. Sobald ein Programm gewählt ist und FFmpeg Audio liefert, steht der Stream unter `/radio/live.mp3` bereit. Der Container-Healthcheck prüft den API-Dienst. Für die Funktionsprüfung muss ein Programm tatsächlich hörbar sein.
+Rufe die Testseite wie oben über die LAN-Adresse des Dienstes auf. Sobald ein Programm gewählt ist und FFmpeg Audio liefert, steht der Stream unter `/radio/live.mp3` bereit. Für die Funktionsprüfung muss ein Programm tatsächlich hörbar sein.
 
 ### TerraTec AUREON 5.1 USB MKII als Aufnahmegerät
 
@@ -73,7 +82,7 @@ PowerShell:
     $env:RADIO_MODE = 'demo'
     node server.mjs
 
-Danach [http://127.0.0.1:9910/](http://127.0.0.1:9910/) öffnen. Der Demomodus braucht weder FFmpeg noch Internet, Icecast oder das Monkeyboard. Die Testtöne sind WAV-Dateien. Der Hardwarebetrieb liefert dagegen einen fortlaufenden MP3-Stream.
+Auf dem Rechner, auf dem du Node gestartet hast, danach [http://127.0.0.1:9910/](http://127.0.0.1:9910/) öffnen. Der Demomodus braucht weder FFmpeg noch Internet, Icecast oder das Monkeyboard. Die Testtöne sind WAV-Dateien. Der Hardwarebetrieb liefert dagegen einen fortlaufenden MP3-Stream.
 
 ## Hardware im Debian-LXC in Betrieb nehmen
 
