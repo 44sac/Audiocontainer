@@ -18,7 +18,8 @@ const icecast = new URL('http://127.0.0.1:' + Number(process.env.ICECAST_PORT ||
 const files = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/radio.js', ['radio.js', 'text/javascript; charset=utf-8']],
-  ['/radio.css', ['radio.css', 'text/css; charset=utf-8']]
+  ['/radio.css', ['radio.css', 'text/css; charset=utf-8']],
+  ['/station-logos.json', ['station-logos.json', 'application/json; charset=utf-8']]
 ].map(([path, [file, type]]) => [path, { type, body: readFileSync(new URL('./public/' + file, import.meta.url)) }]));
 
 let selected = null;
@@ -202,7 +203,7 @@ async function route(req, res) {
 const server = createServer({ headersTimeout: 10000, requestTimeout: 15000 }, (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'none'");
+  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; img-src data: https://upload.wikimedia.org; connect-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'none'");
   route(req, res).catch(failure => {
     if (!res.headersSent && !res.destroyed) {
       json(res, failure.status || 500, { error: failure.status ? failure.message : 'Interner Fehler.' });

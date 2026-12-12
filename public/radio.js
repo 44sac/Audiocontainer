@@ -17,6 +17,18 @@ let current = null;
 let editing = null;
 let busy = false;
 
+const logoCatalog = new Map();
+const logoKey = name => name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+const logoCatalogReady = fetch('/station-logos.json').then(response => {
+  if (!response.ok) return [];
+  return response.json();
+}).then(entries => {
+  for (const entry of entries) {
+    for (const name of entry.names) logoCatalog.set(logoKey(name), entry);
+  }
+}).catch(() => {});
+
 async function api(path, method = 'GET', data) {
   const options = method === 'GET' ? undefined : {
     method,
@@ -39,10 +51,13 @@ function renderTiles() {
     play.type = 'button';
     play.className = 'programme';
     play.setAttribute('aria-pressed', 'false');
-    if (preset.logo) {
+    const imageUrl = preset.logoHidden ? '' : preset.logo || logoCatalog.get(logoKey(preset.name))?.image;
+    if (imageUrl) {
       const image = document.createElement('img');
-      image.src = preset.logo;
       image.alt = '';
+      image.referrerPolicy = 'no-referrer';
+      image.addEventListener('error', () => image.remove(), { once: true });
+      image.src = imageUrl;
       play.append(image);
     }
     const label = document.createElement('span');
@@ -155,14 +170,37 @@ function openEditor(preset) {
   get('preset-form').reset();
   editorStatus.textContent = '';
   get('color').value = preset.color;
-  get('remove-logo-option').hidden = !preset.logo;
   const names = new Set((catalog ?? []).map(({ name }) => name));
   const options = Array.from(names, name => new Option(name, name));
   if (!names.has(preset.name)) options.unshift(new Option(preset.name + ' (nicht gefunden)', preset.name));
   station.replaceChildren(...options);
   station.value = preset.name;
+  syncLogoChoice();
   editor.showModal();
 }
+
+function syncLogoChoice() {
+  const sameStation = station.value === editing.name;
+  removeLogo.checked = sameStation && editing.logoHidden;
+  renderLogoChoice();
+}
+
+function renderLogoChoice() {
+  const chosen = logoCatalog.get(logoKey(station.value));
+  const hasManualLogo = station.value === editing.name && Boolean(editing.logo);
+  const hasUpload = Boolean(logo.files[0]);
+  removeLogo.disabled = hasUpload;
+  get('remove-logo-option').hidden = !chosen && !hasManualLogo;
+  get('logo-credit').hidden = !chosen || hasUpload || removeLogo.checked || hasManualLogo;
+  if (chosen) {
+    get('logo-source').href = chosen.source;
+    get('logo-attribution').textContent = chosen.credit ? ' · ' + chosen.credit : '';
+  }
+}
+
+station.addEventListener('change', syncLogoChoice);
+logo.addEventListener('change', renderLogoChoice);
+removeLogo.addEventListener('change', renderLogoChoice);
 
 function readLogo(file) {
   if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 128 * 1024) {
@@ -183,9 +221,13 @@ get('preset-form').addEventListener('submit', async event => {
   save.disabled = true;
   editorStatus.textContent = '';
   try {
-    const image = logo.files[0] ? await readLogo(logo.files[0]) : removeLogo.checked ? '' : preset.logo;
+    const name = station.value;
+    const upload = logo.files[0];
+    const hidden = !upload && removeLogo.checked;
+    const previousLogo = name === preset.name && !hidden ? preset.logo : '';
+    const image = upload ? await readLogo(upload) : previousLogo;
     presets = await api('presets/' + preset.id, 'PUT', {
-      name: station.value, color: get('color').value, logo: image
+      name, color: get('color').value, logo: image, logoHidden: hidden
     });
     get('tile-colors').href = '/radio-presets.css?v=' + Date.now();
     editor.close();
@@ -201,7 +243,7 @@ get('preset-form').addEventListener('submit', async event => {
 async function poll() {
   try {
     if (!presets.length) {
-      [presets] = await Promise.all([api('presets'), refresh()]);
+      [presets] = await Promise.all([api('presets'), refresh(), logoCatalogReady]);
       renderTiles();
       if (current.signal) streamFrom(current);
       status.textContent = current.mode === 'demo' ? 'Demomodus mit Testtönen.'

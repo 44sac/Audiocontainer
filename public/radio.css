@@ -32,4 +32,5 @@ form > label[hidden] { display: none; }
 select, input[type="file"] { width: 100%; }
 input[type="color"] { width: 3.5rem; height: 2rem; }
 .form-actions { display: flex; justify-content: flex-end; gap: .6rem; }
+#logo-source { color: #9de8db; }
 #save { color: #12282a; background: #96e5d6; font-weight: 650; }

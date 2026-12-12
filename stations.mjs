@@ -32,8 +32,10 @@ function validLogo(value) {
 
 export function validatePreset(input) {
   if (!validName(input?.name) || typeof input.color !== 'string'
-      || !/^#[0-9a-f]{6}$/i.test(input.color) || !validLogo(input.logo)) return null;
-  return { name: input.name, color: input.color.toLowerCase(), logo: input.logo };
+      || !/^#[0-9a-f]{6}$/i.test(input.color) || !validLogo(input.logo)
+      || (input.logoHidden !== undefined && typeof input.logoHidden !== 'boolean')) return null;
+  return { name: input.name, color: input.color.toLowerCase(), logo: input.logo,
+    logoHidden: !input.logo && input.logoHidden === true };
 }
 
 export function createPresetStore(demo) {
@@ -47,7 +49,7 @@ export function createPresetStore(demo) {
   }
   const path = resolve(configRoot, demo ? 'demo-presets.json' : 'presets.json');
   const saved = readText(path);
-  let entries = seed.map(({ id, name }) => ({ id, name, color: '#245b66', logo: '' }));
+  let entries = seed.map(({ id, name }) => ({ id, name, color: '#245b66', logo: '', logoHidden: false }));
   if (saved !== null) {
     const data = JSON.parse(saved);
     const valid = Array.isArray(data) && data.length === entries.length && entries.every(({ id }, index) =>

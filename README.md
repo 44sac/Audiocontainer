@@ -42,7 +42,7 @@ Erwartet wird `{"ok":true,"mode":"demo"}` oder im Hardwarebetrieb `{"ok":true,"m
        docker compose -f compose.yaml -f compose.hardware.yaml up -d --build
        docker compose -f compose.yaml -f compose.hardware.yaml logs -f
 
-Öffne **DAB-Monkeyboard** über die LAN-Adresse des Dienstes. Unter den fünf Kacheln kannst du die **Senderliste** über ihre Überschrift ein- und ausklappen. Bei leerer Liste startet die Steuerung beim Hochlaufen automatisch einen Suchlauf. Über **Bearbeiten** wählst du einen Sender aus der Liste und kannst Kachelfarbe und Senderlogo speichern. Unterstützt sind PNG, JPEG und WebP bis 128 KiB. Docker speichert die Kacheln im Volume `radio-config`.
+Öffne **DAB-Monkeyboard** über die LAN-Adresse des Dienstes. Unter den fünf Kacheln kannst du die **Senderliste** über ihre Überschrift ein- und ausklappen. Bei leerer Liste startet die Steuerung beim Hochlaufen automatisch einen Suchlauf. Über **Bearbeiten** wählst du einen Sender aus der Liste und kannst Kachelfarbe und Senderlogo speichern. Für bekannte Sendernamen lädt die Kachel automatisch das zugeordnete Logo von [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Radio_station_logos_of_Germany). Ein eigener Upload (PNG, JPEG oder WebP bis 128 KiB) hat Vorrang. Beim Wechsel auf einen anderen Sender wird dessen Zuordnung verwendet. Im Editor kannst du das Logo ausblenden. Die Zuordnungen stehen in `public/station-logos.json`. Docker speichert die Kacheln im Volume `radio-config`.
 
 Bei einem Update halte den Hardware-Container an und baue die Monkeyboard-Steuerung mit den bereits heruntergeladenen Herstellerarchiven neu, bevor du den Container mit `up -d --build` startest. [Build-Anleitung für DAB Pro](monkeyboard/README.md)
 
