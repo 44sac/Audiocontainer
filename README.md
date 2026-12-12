@@ -159,3 +159,7 @@ Die Aufnahme benötigt den nötigen Zugriff auf das ALSA-Gerät. Meldungen der D
 Die API bindet standardmäßig an Loopback. Für die spätere Kopplung an Lesezeichen setze `RADIO_BIND` auf eine private LXC-Adresse und beschränke den API-Port per LXC-Firewall auf den Lesezeichen-Server. Clients mit Zugriff auf den API-Port können den Sender wechseln.
 
 Im Menü **„Im Auto“** kann Lesezeichen die fünf Kacheln unter **BLACK CAT** rendern und nach dem Antippen den gemeinsamen Stream laden. Die API und den Stream über feste Pfade derselben App-Adresse weiterreichen. Die Wiedergabe am Tesla zuerst im Stand testen. Dieses Projekt enthält die eigenständige Testseite. Die Integration in Lesezeichen ist noch separat umzusetzen.
+
+## Tests
+
+Die Testskripte und Aufrufbeispiele stehen unter [Test](Test/README.md).
