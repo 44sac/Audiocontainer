@@ -17,17 +17,14 @@
       <p id="signal" class="muted small" hidden></p>
       <audio id="audio" controls preload="none" aria-label="Radio"></audio>
     </section>
-    <section class="catalog" aria-labelledby="catalog-title">
-      <header class="section-header">
-        <h2 id="catalog-title">Senderliste</h2>
-        <button id="scan" type="button" disabled>Suchlauf starten</button>
-      </header>
+    <details class="catalog" open>
+      <summary>Senderliste</summary>
       <p id="catalog-status" class="muted small" role="status"></p>
       <table id="catalog-table" hidden>
         <thead><tr><th scope="col">Index</th><th scope="col">Sender</th></tr></thead>
         <tbody id="catalog-rows"></tbody>
       </table>
-    </section>
+    </details>
   </main>
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="preset-form">

@@ -20,7 +20,8 @@ button:disabled { opacity: .6; cursor: default; }
 audio { width: 100%; }
 #signal { margin: .2rem 0 .45rem; }
 .catalog { margin-top: 1.5rem; border-top: 1px solid #36555b; padding-top: 1.25rem; }
-.section-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; }
+.catalog > summary { cursor: pointer; font-size: 1.25rem; font-weight: 700; }
+.catalog > summary:hover { color: #96e5d6; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: .45rem .65rem; text-align: left; border-bottom: 1px solid #2c474c; }
 th:first-child { width: 5rem; }

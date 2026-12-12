@@ -42,7 +42,7 @@ Erwartet wird `{"ok":true,"mode":"demo"}` oder im Hardwarebetrieb `{"ok":true,"m
        docker compose -f compose.yaml -f compose.hardware.yaml up -d --build
        docker compose -f compose.yaml -f compose.hardware.yaml logs -f
 
-Öffne **DAB-Monkeyboard** über die LAN-Adresse des Dienstes. Unter den fünf Kacheln steht die Suchlaufliste. Über **Suchlauf starten** liest du die Sender erneut ein. Über **Bearbeiten** wählst du einen Sender aus der Liste und kannst Kachelfarbe und Senderlogo speichern. Unterstützt sind PNG, JPEG und WebP bis 128 KiB. Docker speichert die Kacheln im Volume `radio-config`.
+Öffne **DAB-Monkeyboard** über die LAN-Adresse des Dienstes. Unter den fünf Kacheln kannst du die **Senderliste** über ihre Überschrift ein- und ausklappen. Bei leerer Liste startet die Steuerung beim Hochlaufen automatisch einen Suchlauf. Über **Bearbeiten** wählst du einen Sender aus der Liste und kannst Kachelfarbe und Senderlogo speichern. Unterstützt sind PNG, JPEG und WebP bis 128 KiB. Docker speichert die Kacheln im Volume `radio-config`.
 
 Bei einem Update halte den Hardware-Container an und baue die Monkeyboard-Steuerung mit den bereits heruntergeladenen Herstellerarchiven neu, bevor du den Container mit `up -d --build` startest. [Build-Anleitung für DAB Pro](monkeyboard/README.md)
 
