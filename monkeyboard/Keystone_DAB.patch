@@ -50,7 +50,7 @@
 -  fclose(text);
    
    if(GetProgramName(0, playindex, 1, buff)!=true) {
-@@ -79,38 +80,119 @@
+@@ -79,38 +80,150 @@
    fclose(name);
      
 +  buff[0] = L'\0';
@@ -99,6 +99,11 @@
 +  if (!list) return false;
 +
 +  const long count = GetTotalProgram();
++  if (count < 0) {
++    fclose(list);
++    unlink(temporary);
++    return false;
++  }
 +  wchar_t name[300];
 +  for (long index = 0; index < count; ++index) {
 +    if (GetProgramName(0, index, 1, name)) fprintf(list, "%ld %ls\n", index, name);
@@ -110,15 +115,41 @@
 +  return false;
 +}
 +
-+static bool DoScan(void)
++static bool ScanInProgress(int state)
 +{
-+  if (!DABAutoSearchNoClear(0, 40)) return false;
-+  int playStatus;
-+  do {
++  return state == 1 || state == 4 || state == 5;
++}
++
++static const char *DoScan(void)
++{
++  int state = GetPlayStatus();
++  if (state == 0 || state == 2) {
++    if (!StopStream()) return "ERR scan stop\n";
++    for (int attempt = 0; attempt < 20 && state != 3; ++attempt) {
++      usleep(100000);
++      state = GetPlayStatus();
++    }
++    if (state != 3) return "ERR scan stop\n";
++  }
++
++  if (!ScanInProgress(state) && !DABAutoSearchNoClear(0, 40)) {
++    // The command can reach the board even if its serial acknowledgement is lost.
++    if (!ScanInProgress(GetPlayStatus())) return "ERR scan start\n";
++  }
++
++  const time_t deadline = time(NULL) + 165;
++  int invalidReplies = 0;
++  while (time(NULL) < deadline) {
 +    usleep(100000);
-+    playStatus = GetPlayStatus();
-+  } while (playStatus == 1 || playStatus == 4 || playStatus == 5);
-+  return WriteProgramList();
++    state = GetPlayStatus();
++    if (state < 0 || state > 5) {
++      if (++invalidReplies == 3) return "ERR scan status\n";
++      continue;
++    }
++    invalidReplies = 0;
++    if (!ScanInProgress(state)) return WriteProgramList() ? "OK scan\n" : "ERR scan list\n";
++  }
++  return "ERR scan timeout\n";
 +}
 +
 +static void UpdateMetric(const char *file, int value, int &previous, const char *format)
@@ -156,9 +187,9 @@
 +
 +    if (strcmp(command, "S") == 0) {
 +      ClearFiles();
-+      const bool scanned = DoScan();
++      const char *result = DoScan();
 +      totalProgram = GetTotalProgram();
-+      Reply(client, scanned ? "OK scan\n" : "ERR scan\n");
++      Reply(client, result);
 +    } else if (command[0] == 'V') {
 +      const char *level = command + 1;
 +      if (*level) {
@@ -200,7 +231,7 @@
 +}
  
  int main(int argc, char *argv[])
-@@ -119,9 +201,8 @@
+@@ -119,9 +232,8 @@
  setlocale(LC_ALL, "");
  
 -unsigned long int program = 1, totalProgram;
@@ -212,7 +243,7 @@
 +time_t metricsUpdated = 0;
  
   
-@@ -134,32 +215,29 @@
+@@ -134,32 +246,29 @@
  }
  
 -wprintf(L"channel=%u, port=%d\n", program, portno); 
@@ -265,7 +296,7 @@
 +  return 1;
  }
  		
-@@ -171,15 +249,15 @@
+@@ -171,15 +280,16 @@
  }
  
 -if (totalProgram<0) {
@@ -275,7 +306,8 @@
 -}
 -
 -//DoScan();
-+  if (!DoScan()) fprintf(stderr, "Initial DAB scan failed.\n");
++  const char *result = DoScan();
++  fprintf(stderr, "Initial DAB scan: %s", result);
 +  totalProgram = GetTotalProgram();
 +} else if (!WriteProgramList()) {
 +  fprintf(stderr, "Cannot write DAB station list.\n");
@@ -287,7 +319,7 @@
 -    datarate = 0;
    }
    else {
-@@ -192,26 +270,15 @@
+@@ -192,26 +302,15 @@
  			
  while(1) {
 -	GetPlayStatus();
@@ -325,7 +357,7 @@
 +
  	if(GetProgramText(buff)==0) {
  		FILE *text;				//Write radiotext
-@@ -221,131 +288,11 @@
+@@ -221,131 +320,11 @@
  	}
  
 -	if (MotQuery()) {

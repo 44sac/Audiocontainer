@@ -109,7 +109,13 @@ async function startScan(req, res) {
   revision += 1;
   scanMonkeyboard(controlPort).catch(failure => {
     console.error('DAB-Suchlauf:', failure.message);
-    scanError = 'Der Suchlauf konnte nicht bestätigt werden.';
+    scanError = {
+      'ERR scan stop': 'Die Wiedergabe konnte vor dem Suchlauf nicht gestoppt werden.',
+      'ERR scan start': 'Das Monkeyboard hat den Suchlauf nicht gestartet.',
+      'ERR scan status': 'Das Monkeyboard hat während des Suchlaufs keinen gültigen Status geliefert.',
+      'ERR scan list': 'Die Senderliste konnte nach dem Suchlauf nicht gelesen oder gespeichert werden.',
+      'ERR scan timeout': 'Der Suchlauf wurde nicht innerhalb von 165 Sekunden abgeschlossen.'
+    }[failure.message] || 'Der Suchlauf konnte nicht bestätigt werden.';
   }).finally(() => { scanning = false; });
   json(res, 202, status());
 }
