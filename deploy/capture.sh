@@ -12,6 +12,15 @@ if [ "$((pair * 2))" -gt "$channels" ]; then
   exit 2
 fi
 
+if [ -n "${ALSA_LINE_IN_CARD:-}" ]; then
+  gain=${ALSA_LINE_IN_GAIN:-0dB}
+  if ! printf '%s\n' "$gain" | LC_ALL=C grep -Eq '^-?[0-9]+([.][0-9]+)?dB$'; then
+    echo 'ALSA_LINE_IN_GAIN muss ein absoluter dB-Wert sein (z. B. 3dB).' >&2
+    exit 2
+  fi
+  LC_ALL=C amixer -c "$ALSA_LINE_IN_CARD" -- sset Line capture "$gain" cap
+fi
+
 set -- -f alsa -sample_rate 48000
 if [ "$channels" -gt 2 ]; then
   set -- "$@" -channels "$channels"

@@ -63,6 +63,25 @@ Ersetze `Audio` und `0` im Befehl, falls deine Ausgabe abweicht. Falls ALSA eine
 
 Verwende in `.env` die Kennung aus der erfolgreichen Aufnahme, zum Beispiel `ALSA_DEVICE=hw:CARD=Audio,DEV=0`. Setze `ALSA_CAPTURE_CHANNELS=2` und `ALSA_STEREO_PAIR=1`. Bei einem Wechsel von einer anderen USB-Soundkarte aktualisiere auch `RADIO_AUDIO_GID` anhand der zur TerraTec gehörenden Capture- und Control-Knoten. Die fünf Kacheln wählen weiterhin die DAB-Programme.
 
+#### Line-In und Aufnahmepegel dauerhaft einstellen
+
+Trage die ALSA-Kartenkennung und deine gewünschte Verstärkung in `.env` ein. Für einen direkten systemd-Betrieb trage dieselben Werte in `/etc/audiocontainer/radio.env` ein. Beispiel für die TerraTec mit Kartenkennung `Aureon51MkII` und einem Aufnahmepegel von +3 dB:
+
+```dotenv
+ALSA_LINE_IN_CARD=Aureon51MkII
+ALSA_LINE_IN_GAIN=3dB
+```
+
+Beim Start aktiviert der Aufnahmedienst den Regler `Line` als Aufnahmequelle und setzt den absoluten Aufnahmepegel für beide Kanäle. Verwende den dB-Wert hinter `Capture` aus `amixer -c Aureon51MkII sget Line`. Ohne Pegelangabe gelten `0dB`. Wenn `ALSA_LINE_IN_CARD` leer bleibt, überspringt der Aufnahmedienst die Mixer-Einstellung.
+
+Übernimm die Änderung in Docker und prüfe die Capture-Werte:
+
+```bash
+docker compose -f compose.yaml -f compose.hardware.yaml up -d --build
+docker compose -f compose.yaml -f compose.hardware.yaml \
+  exec audiocontainer amixer -c Aureon51MkII sget Line
+```
+
 ## Ohne Hardware ausprobieren
 
 Mit Node.js 24 im Projektordner starten. Der Demomodus erzeugt fünf verschiedene kurze Testtöne.
