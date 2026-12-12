@@ -60,7 +60,7 @@
 +		fprintf(list, "%d %ls\n", i, buff);
  		//fprintf(stderr, "%ls\n", buff);
  	  }
-@@ -114,4 +107,58 @@
+@@ -114,4 +107,79 @@
  
  
 +void DoScan(void)
@@ -97,6 +97,27 @@
 +      DoScan();
 +      totalProgram = GetTotalProgram();
 +      Reply(client, "OK scan\n");
++    } else if (command[0] == 'V') {
++      const char *level = command + 1;
++      if (*level) {
++        const long requested = strtol(level, NULL, 10);
++        if (level[strspn(level, "0123456789")] != '\0' || requested > 16) {
++          Reply(client, "ERR volume range\n");
++          return;
++        }
++        if (!SetVolume(static_cast<char>(requested))) {
++          Reply(client, "ERR volume set\n");
++          return;
++        }
++      }
++      const int volume = GetVolume();
++      if (volume < 0 || volume > 16) {
++        Reply(client, "ERR volume read\n");
++      } else {
++        char reply[24];
++        snprintf(reply, sizeof(reply), "OK volume %d\n", volume);
++        Reply(client, reply);
++      }
 +    } else if (command[0] && command[strspn(command, "0123456789")] == '\0') {
 +      const long index = strtol(command, NULL, 10);
 +      if (index > 65535 || index >= totalProgram) {
@@ -119,7 +140,7 @@
 +
  int main(int argc, char *argv[])
  {
-@@ -119,9 +166,9 @@
+@@ -119,9 +187,9 @@
  setlocale(LC_ALL, "");
  
 -unsigned long int program = 1, totalProgram;
@@ -131,7 +152,7 @@
 +int datarate = 0;
  
   
-@@ -134,32 +181,29 @@
+@@ -134,32 +202,29 @@
  }
  
 -wprintf(L"channel=%u, port=%d\n", program, portno); 
@@ -184,7 +205,7 @@
 +  return 1;
  }
  		
-@@ -171,10 +215,11 @@
+@@ -171,10 +236,11 @@
  }
  
 -if (totalProgram<0) {
@@ -200,7 +221,7 @@
 +}
  		
  if (program > 0) {
-@@ -221,131 +266,10 @@
+@@ -221,131 +287,10 @@
  	}
  
 -	if (MotQuery()) {

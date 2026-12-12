@@ -40,3 +40,14 @@ Für die erste Prüfung im laufenden Container:
 docker compose -f compose.yaml -f compose.hardware.yaml exec audiocontainer \
   node -e 'const s=require("node:net").createConnection(20000,"127.0.0.1",()=>s.write("0\n")); s.setTimeout(3000,()=>s.destroy(Error("Timeout"))); s.pipe(process.stdout)'
 ```
+
+## Lautstärke am Monkeyboard
+
+Sende `V` mit Zeilenende, um den Ausgangspegel der Platine auszulesen. `V12` setzt den Pegel auf Stufe 12 und liest ihn zurück. Die Skala reicht von 0 bis 16. Beim Start setzt die Steuerung Stufe 10.
+
+```bash
+docker compose -f compose.yaml -f compose.hardware.yaml exec audiocontainer \
+  node -e 'const s = require("node:net").createConnection(20000, "127.0.0.1", () => s.write(process.argv[1] + "\n")); s.setTimeout(5000, () => s.destroy(Error("Timeout"))); s.pipe(process.stdout)' V
+```
+
+Ersetze das letzte `V` durch `V12`, um den Pegel einzustellen. Bei Erfolg antwortet der Dienst mit `OK volume` und dem gelesenen Wert.
