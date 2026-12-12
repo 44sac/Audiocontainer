@@ -55,6 +55,9 @@ try {
     const helper = '/opt/monkeyboard/start';
     const runtime = await mkdtemp(join(tmpdir(), 'audiocontainer-'));
     radioEnvironment.MONKEYBOARD_DATA_DIR = await mkdtemp(join(tmpdir(), 'monkeyboard.'));
+    if (process.env.RADIO_CONFIG_DIR) {
+      radioEnvironment.MONKEYBOARD_FREQUENCIES_FILE = join(process.env.RADIO_CONFIG_DIR, 'dab-frequencies.txt');
+    }
     await access(helper, constants.X_OK).catch(() => {
       throw new Error('Ausführbarer Monkeyboard-Launcher fehlt unter monkeyboard/start.');
     });

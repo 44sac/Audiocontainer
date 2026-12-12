@@ -69,14 +69,26 @@ export function createPresetStore(demo) {
   };
 }
 
+// Band III frequencies in kHz, in the order used by GetFrequency() (indices 0–40).
+const bandIII = [
+  174928, 176640, 178352, 180064, 181936, 183648, 185360, 187072, 188928, 190640,
+  192352, 194064, 195936, 197648, 199360, 201072, 202928, 204640, 206352, 208064,
+  209936, 210096, 211648, 213360, 215072, 216928, 217088, 218640, 220352, 222064,
+  223936, 224096, 225648, 227360, 229072, 230784, 232496, 234208, 235776, 237488, 239200
+];
+
 export function readCatalog(directory) {
   if (!directory) return null;
   const list = readText(join(directory, 'list.txt'));
   if (list === null) return null;
   return list.split(/\r?\n/).flatMap(line => {
-    const entry = /^(\d+)\s+(.+)$/.exec(line);
-    if (!entry || Number(entry[1]) > 65535) return [];
-    const name = entry[2].trim();
-    return validName(name) ? [{ index: Number(entry[1]), name }] : [];
+    const withFrequency = /^(\d+)\t(-?\d+)\t(.+)$/.exec(line);
+    const legacy = withFrequency ? null : /^(\d+)\s+(.+)$/.exec(line);
+    if (!withFrequency && !legacy) return [];
+    const index = Number((withFrequency ?? legacy)[1]);
+    const name = (withFrequency?.[3] ?? legacy[2]).trim();
+    if (index > 65535 || !validName(name)) return [];
+    const frequencyKHz = withFrequency ? bandIII[Number(withFrequency[2])] ?? null : null;
+    return [{ index, frequencyKHz, name }];
   });
 }
