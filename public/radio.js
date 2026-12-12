@@ -1,7 +1,6 @@
 const programmes = document.getElementById('programmes');
 const status = document.getElementById('status');
 const audio = document.getElementById('audio');
-const token = document.getElementById('token');
 
 async function api(path, options) {
   const response = await fetch('/api/radio/' + path, options);
@@ -18,7 +17,6 @@ function indicate(current) {
 
 async function select(station) {
   const headers = { 'Content-Type': 'application/json' };
-  if (token.value.trim()) headers.Authorization = 'Bearer ' + token.value.trim();
   for (const tile of programmes.children) tile.disabled = true;
   status.textContent = 'Senderwechsel läuft …';
   try {

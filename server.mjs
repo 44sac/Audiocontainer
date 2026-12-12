@@ -2,16 +2,11 @@ import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { timingSafeEqual } from 'node:crypto';
 import { monkeyboardTuner } from './receiver.mjs';
 
 const demo = process.env.RADIO_MODE === 'demo';
 const bind = process.env.RADIO_BIND || '127.0.0.1';
 const port = Number(process.env.RADIO_PORT || 9910);
-const tokenFile = process.env.RADIO_TOKEN_FILE;
-const token = tokenFile ? readFileSync(tokenFile, 'utf8').trim() : '';
-if (tokenFile && token.length < 24) throw new Error('Das Steuerungs-Token benötigt mindestens 24 Zeichen.');
-if (!demo && bind !== '127.0.0.1' && !token) throw new Error('Für eine LAN-Bindung ist RADIO_TOKEN_FILE erforderlich.');
 
 const stationsFile = process.env.RADIO_STATIONS || new URL(demo ? './stations.example.json' : './stations.json', import.meta.url);
 const stations = JSON.parse(readFileSync(stationsFile, 'utf8'));
@@ -49,16 +44,8 @@ function error(code, message) {
   throw Object.assign(new Error(message), { status: code });
 }
 
-function authorize(req) {
-  if (req.headers['sec-fetch-site'] === 'cross-site') error(403, 'Anfrage aus einer anderen Website.');
-  if (!token) return;
-  const expected = Buffer.from('Bearer ' + token);
-  const actual = Buffer.from(req.headers.authorization || '');
-  if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) error(401, 'Steuerungs-Token erforderlich.');
-}
-
 async function selection(req, res) {
-  authorize(req);
+  if (req.headers['sec-fetch-site'] === 'cross-site') error(403, 'Anfrage aus einer anderen Website.');
   if ((req.headers['content-type'] || '').split(';')[0] !== 'application/json') error(415, 'JSON erforderlich.');
   if (Number(req.headers['content-length'] || 0) > 1024) error(413, 'Anfrage zu groß.');
   let text = '';

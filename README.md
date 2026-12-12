@@ -34,13 +34,7 @@ Erwartet wird `{"ok":true,"mode":"demo"}` oder im Hardwarebetrieb `{"ok":true,"m
 1. Stelle sicher, dass der **Docker-Host** das Monkeyboard als `/dev/ttyACM0` und die **TerraTec AUREON 5.1 USB MKII** als ALSA-Aufnahmegerät erkennt. Läuft Docker in einem Gast, müssen beide Geräte zuvor dort sichtbar sein. Verbinde den analogen Monkeyboard-Ausgang mit dem Stereo-Line-In der TerraTec und prüfe das Signal wie unten beschrieben.
 2. Kopiere `docker.env.example` nach `.env` und `stations.example.json` nach `stations.json`. Setze die fünf echten DAB-Indizes. Ermittle die numerischen Gerätegruppen mit `stat -c '%g %n' /dev/ttyACM0 /dev/snd/controlC* /dev/snd/pcm*c` und trage in `.env` die passenden GIDs als `RADIO_TTY_GID` und `RADIO_AUDIO_GID` ein. Verwende für `ALSA_DEVICE` dieselbe TerraTec-Kennung wie bei der erfolgreichen Probeaufnahme.
 3. Baue die Sendersteuerung für **DAB Pro** mit der Herstellerbibliothek `ubuntupc_keystone.tgz`. Die Downloads und den Build-Befehl findest du in der [Monkeyboard-Anleitung](monkeyboard/README.md). Der Launcher `monkeyboard/start` wird über `/opt/monkeyboard` eingebunden.
-4. Lege `control.secret` mit einem zufälligen Token an. Der Containerbenutzer hat beim Standard-Docker-Betrieb UID 1000 und benötigt Lesezugriff auf diese Datei.
-
-       (umask 077; openssl rand -hex 32 > control.secret)
-       sudo chown 1000 control.secret
-       sudo chmod 0600 control.secret
-
-   Ist der Docker-Host ein anderer Rechner, setze `RADIO_PUBLISH_IP` in `.env` auf dessen private IP. Beschränke Port 9910 per Firewall auf die vorgesehenen Clients im LAN. Icecast und die Sendersteuerung bleiben im Container auf Loopback. Das Steuerungs-Token wird in der Testseite bei der Senderwahl verwendet.
+4. Für den Zugriff aus dem LAN setze `RADIO_PUBLISH_IP` in `.env` auf die private IP des Docker-Hosts. Jeder Client mit Zugriff auf Port 9910 kann den Sender wechseln. Beschränke den Port per Firewall auf die vorgesehenen Clients im LAN. Icecast und die Sendersteuerung bleiben im Container auf Loopback.
 
 5. Starte den Hardwarebetrieb.
 
@@ -139,6 +133,6 @@ Die Aufnahme benötigt den nötigen Zugriff auf das ALSA-Gerät. Meldungen der D
 | `GET /api/radio/status` | Programmplatz, Status des Steuerbefehls und Stream-Pfad |
 | `GET /radio/live.mp3` | Gemeinsamer MP3-Stream im Hardwarebetrieb |
 
-Die API bindet standardmäßig an Loopback. Für die spätere Kopplung an Lesezeichen eine private LXC-Adresse in `RADIO_BIND` und den Pfad zu einem zufälligen Token in `RADIO_TOKEN_FILE` setzen. Der Server verlangt für den Senderwechsel dann den Header `Authorization: Bearer …`. Der spätere Lesezeichen-Proxy soll das Token serverseitig setzen. Den API-Port per LXC-Firewall auf den Lesezeichen-Server beschränken. Die Stream- und Statusabrufe haben keinen eigenen Token-Schutz.
+Die API bindet standardmäßig an Loopback. Für die spätere Kopplung an Lesezeichen setze `RADIO_BIND` auf eine private LXC-Adresse und beschränke den API-Port per LXC-Firewall auf den Lesezeichen-Server. Clients mit Zugriff auf den API-Port können den Sender wechseln.
 
 Im Menü **„Im Auto“** kann Lesezeichen die fünf Kacheln unter **BLACK CAT** rendern und nach dem Antippen den gemeinsamen Stream laden. Die API und den Stream über feste Pfade derselben App-Adresse weiterreichen. Die Wiedergabe am Tesla zuerst im Stand testen. Dieses Projekt enthält die eigenständige Testseite. Die Integration in Lesezeichen ist noch separat umzusetzen.

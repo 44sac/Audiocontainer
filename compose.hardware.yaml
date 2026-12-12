@@ -6,7 +6,6 @@ services:
     environment:
       RADIO_MODE: hardware
       RADIO_STATIONS: /run/radio/stations.json
-      RADIO_TOKEN_FILE: /run/radio/control.secret
       ALSA_DEVICE: "${ALSA_DEVICE:?ALSA_DEVICE in .env setzen}"
       ALSA_CAPTURE_CHANNELS: "${ALSA_CAPTURE_CHANNELS:-2}"
       ALSA_STEREO_PAIR: "${ALSA_STEREO_PAIR:-1}"
@@ -20,5 +19,4 @@ services:
       - "${RADIO_AUDIO_GID:?RADIO_AUDIO_GID in .env setzen}"
     volumes:
       - ./stations.json:/run/radio/stations.json:ro
-      - ./control.secret:/run/radio/control.secret:ro
       - ./monkeyboard:/opt/monkeyboard:ro
