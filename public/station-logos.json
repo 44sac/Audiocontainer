@@ -1,265 +1,1101 @@
 [
   {
     "names": [
-      "SWR1",
-      "SWR 1"
+      "Absolut Bella",
+      "A BELLA"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/8/86/SWR1_Logo_2019.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:SWR1_Logo_2019.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/ded859aa-4272-47f0-b0ef-f8d0ae328163/1219_A_BELLA_600x600.png"
   },
   {
     "names": [
-      "SWR1 BW",
-      "SWR 1 Baden-Württemberg",
-      "SWR1 Baden-Württ.",
-      "SWR1 Baden-Württemberg"
+      "Absolut Classics"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/5/54/SWR1_BW_rechts_Logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:SWR1_BW_rechts_Logo.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/de52550e-7d66-47f8-b578-b23e560a18e6/Absolut+CLASSICS_320x320.png"
   },
   {
     "names": [
-      "SWR1 RP",
-      "SWR1 Rheinland-Pfalz"
+      "Absolut Germany",
+      "A GER"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/5/56/SWR1_RP_rechts_Logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:SWR1_RP_rechts_Logo.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/b3a2bd0e-4932-46f1-a490-5368cfbe6ff0/121C_A_GER_600x600.png"
   },
   {
     "names": [
-      "SWR3",
-      "SWR 3"
+      "Absolut Hot",
+      "A HOT"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/SWR3_Logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:SWR3_Logo.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/e0b4f023-142a-4d7d-8d57-30414518ddce/DC1A_A_HOT_600x600.png"
   },
   {
     "names": [
-      "SWR4",
-      "SWR 4"
+      "Absolut Oldie",
+      "A OLDIE"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/SWR4_Logo_2019.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:SWR4_Logo_2019.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/f0e46382-b04e-43b9-8c4b-09c666cd2732/121A_A_OLDIE_600x600.png"
   },
   {
     "names": [
-      "SWR4 BW",
-      "SWR4 Baden-Württemberg"
+      "Absolut Radio AI",
+      "Abs AI"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/a/a0/SWR4_BW_rechts_Logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:SWR4_BW_rechts_Logo.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/c934460a-3606-4350-9360-d5eb1262362f/1B86_Abs_AI_600x600.png"
   },
   {
     "names": [
-      "SWR4 RP",
-      "SWR4 Rheinland-Pfalz"
+      "Absolut Relax",
+      "A relax"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e7/SWR4_RP_rechts_Logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:SWR4_RP_rechts_Logo.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/42ddeeb5-f775-411c-aa4d-851c0116929f/17FA_A_relax_600x600.png"
   },
   {
     "names": [
-      "SWR Kultur",
-      "SWRKultur"
+      "Absolut Top",
+      "A TOP"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/SWR_Kultur_Logo_2022.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:SWR_Kultur_Logo_2022.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/e6c59863-de77-48b4-8471-93490e7a71a7/1218_A_TOP_600x600.png"
+  },
+  {
+    "names": [
+      "Aidaradio",
+      "AIDA"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7ea2652e-b310-454e-bdd0-92b901b62631/1259_AIDA_600x600.png"
+  },
+  {
+    "names": [
+      "Antenne Bayern"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/1ae07966-14bb-4e30-8534-e4468a68f8d9/D318_ANTENNE_600x600.png"
+  },
+  {
+    "names": [
+      "Antenne Mainz"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/bac5ae5b-1137-4b29-bb8e-bd46f2c8e0e4/ANTENNE+MAINZ_600x600.png"
+  },
+  {
+    "names": [
+      "Antenne Niedersachsen"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/aee2edb3-4473-4381-a144-1eefccac4758/D389_ANTENNE_600x600.png"
+  },
+  {
+    "names": [
+      "Antenne NRW",
+      "ANT NRW"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/a783e748-e781-483c-85bd-ebcbe44fcd3e/1598_ANT_NRW_600x600.png"
+  },
+  {
+    "names": [
+      "Antenne Saar"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/43259aa5-33cb-424f-b42a-b74122a47444/D3B4_AntenneSaar_600x600.png"
+  },
+  {
+    "names": [
+      "Antenne Schlager"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/e87d4406-19b1-42ab-8586-a7b8234c88bf/1A85_+SCHLAGER_600x600.png"
+  },
+  {
+    "names": [
+      "Antenne Sylt",
+      "ANT-SYLT"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/36928ff2-a869-414b-a4e8-73a070ee507f/105B_ANT-SYLT_600x600.png"
+  },
+  {
+    "names": [
+      "ASA"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/d9dad470-d26b-4422-afac-13cfe7bf0f87/ASA+DE_128x128.png"
+  },
+  {
+    "names": [
+      "Baden.fm"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/3512cc19-1d13-47c6-89ba-9a9c66e22e4d/1702_baden.fm_600x600.png"
+  },
+  {
+    "names": [
+      "Beats Radio",
+      "Beats"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/66fdc68d-c2ba-4535-9964-e972d02e317e/1258_Beats_600x600.png"
+  },
+  {
+    "names": [
+      "BigFM Baden Württemberg",
+      "bigFM BW"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/40444742-ef02-4f50-bf36-fa2cf516368c/bigFM_Baden-W%C3%BCrttemberg_600x600.jpg"
+  },
+  {
+    "names": [
+      "BigFM Berlin"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7b88b452-c9de-4711-8827-56708a74d156/bigFM_Berlin_600x600.jpg"
+  },
+  {
+    "names": [
+      "BigFM Hessen"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/46aae1de-6240-4e05-94ad-450fe804a107/bigFM_Hessen_600x600.jpg"
+  },
+  {
+    "names": [
+      "BigFM Nordrhein Westfalen"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/5cbe2fa2-4b51-4c6e-96e8-92d820646165/bigFM_NRW_600x600.jpg"
+  },
+  {
+    "names": [
+      "BigFM Rheinland Pfalz"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/12d70660-cfdb-47dd-ab42-e2f8fca94047/bigFM_Rheinland-Pfalz_600x600.jpg"
+  },
+  {
+    "names": [
+      "BigFM Saarland"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/ea2cd707-7530-4302-aed4-4eda1e12f2ea/bigFM_Saarland_600x600.jpg"
+  },
+  {
+    "names": [
+      "Brillux Radio",
+      "Bx Radio"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/9e5c0830-dde1-401d-ba70-84659c74ee44/1299_Bx_Radio_600x600.png"
+  },
+  {
+    "names": [
+      "ByteFM"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/52115aa1-2dea-4ce7-8f0d-24f02f905876/1A2E_ByteFM_600x600.png"
+  },
+  {
+    "names": [
+      "Cityradio Homburg",
+      "CityHOM"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/9b586775-6c4f-47cb-aff4-f970bad256e3/1FBA_CityHOM_600x600.png"
+  },
+  {
+    "names": [
+      "Cityradio Neunkirchen",
+      "CityNK"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7cb011f5-2783-4512-838a-b28e9b7159e8/1FB9_CityNK_600x600.png"
+  },
+  {
+    "names": [
+      "Cityradio Saarbrücken",
+      "CitySB"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/2cca7aca-fc71-47fb-b068-4a393cae5240/1EBE_CitySB_600x600.png"
+  },
+  {
+    "names": [
+      "Cityradio Saarlouis",
+      "CitySLS"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/4ac858b0-9955-472a-9fd1-eb576fe28ab3/1FB8_CitySLS_600x600.png"
+  },
+  {
+    "names": [
+      "Cityradio St. Wendel",
+      "CityWND"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/a9f4edac-9f9e-4456-9725-79e7c9a1f2bd/1FBB_CityWND_600x600.png"
+  },
+  {
+    "names": [
+      "Classic Rock Radio",
+      "CLAROCK"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/4e6f9357-83e8-4d3c-b1a9-8eac7a335868/1EBB_CLAROCK_600x600.png"
+  },
+  {
+    "names": [
+      "Dasding"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/46066460-b968-4908-993d-b3157e84b7c7/DASDING_600x600.jpg"
+  },
+  {
+    "names": [
+      "Delta Radio"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/965d53f2-f085-4a9a-8804-9a0ddb5e1d30/delta_600x600.png"
+  },
+  {
+    "names": [
+      "Detektor.fm Wort",
+      "detektor"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/75406f10-d330-4059-8e03-d3bef6e50a21/10C1_detektor_600x600.png"
   },
   {
     "names": [
       "Deutschlandfunk",
       "Dlf"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Deutschlandfunk_Logo_2017.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Deutschlandfunk_Logo_2017.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7a895f14-63e9-4057-9fb5-bf176ec0a70e/D210_Dlf_600x600.png"
   },
   {
     "names": [
       "Deutschlandfunk Kultur",
-      "Dlf Kultur"
+      "Dlf Kult"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Deutschlandfunk_Kultur_Logo_2017.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Deutschlandfunk_Kultur_Logo_2017.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/26bdb2ce-fa4f-4eb7-9d1f-67c2fb02e292/D220_Dlf_Kult_600x600.png"
   },
   {
     "names": [
       "Deutschlandfunk Nova",
       "Dlf Nova"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Deutschlandfunk_Nova_Logo_2017.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Deutschlandfunk_Nova_Logo_2017.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/41911212-892f-45c7-a210-746a180b3deb/D230_Dlf_Nova_600x600.png"
   },
   {
     "names": [
+      "Deutschlandradio Dokumente und Debatten",
       "Dok & Deb",
-      "Dokumente und Debatten"
+      "Dokumente und Debatten",
+      "Dlf DokDeb",
+      "DDokDeb"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/Dok%26Deb_Logo.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Dok%26Deb_Logo.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/0733d3c6-22ae-48b1-8f4a-530f0c08e79a/D240_DDokDeb_600x600.png"
   },
   {
     "names": [
-      "sunshine live"
+      "Die Neue",
+      "DIE NEUE 107.7",
+      "107.7"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Sunshine_live_Logo_2022.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Sunshine_live_Logo_2022.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/63f6d91b-7aeb-4ee1-854d-c77de165856f/130A_107.7_600x600.png"
   },
   {
     "names": [
-      "RADIO BOB!",
-      "RADIO BOB! national"
+      "Discofox Antenne"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/2/27/Radio_Bob_Logo_2025.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Radio_Bob_Logo_2025.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/0b84adb7-777b-46a1-9245-09b731e7ae5d/DISCOFOX-ANTENNE_600x600.png"
   },
   {
     "names": [
-      "ROCK ANTENNE"
+      "Domradio"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/Logo_Rock_Antenne.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Logo_Rock_Antenne.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/151cd9ed-9b1c-460e-aa6a-34211f7d8baf/109D_DOMRADIO_600x600.png"
   },
   {
     "names": [
-      "Antenna BW",
-      "Antenna Baden-Württemberg"
+      "Donau 3 FM"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Antenna_Baden-W%C3%BCrttemberg_Logo_2023.png",
-    "source": "https://commons.wikimedia.org/wiki/File:Antenna_Baden-W%C3%BCrttemberg_Logo_2023.png"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/73deda29-cee5-4a60-9e74-f0f83ae2d058/DA08_DONAU3FM_600x600.png"
   },
   {
     "names": [
-      "Schlager Radio"
+      "DPD Drivers Radio",
+      "dpdRADIO"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Schlagerradio_Logo_2021.png",
-    "source": "https://commons.wikimedia.org/wiki/File:Schlagerradio_Logo_2021.png",
-    "credit": "RadioB2 GmbH · CC BY-SA 4.0"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/1813c8a7-9b01-42bf-9680-8b4331449a6c/12C8_dpdRADIO_600x600.png"
+  },
+  {
+    "names": [
+      "EgoFM"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/8a896cd3-bc87-47cc-8633-3b76cffaa3f2/1798_egoFM_600x600.png"
+  },
+  {
+    "names": [
+      "Ella Radio"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/05edc6a2-e4d2-41aa-8b63-be4df0b0f173/ELLA_600x600px.png"
+  },
+  {
+    "names": [
+      "Ems Vechte Welle"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/06957dff-a6ee-43bd-8482-838413dc7e1b/Ems-Vechte-Welle.png"
+  },
+  {
+    "names": [
+      "Energy"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7d383c98-bcdf-427c-ae8c-c4ccfce46b30/1A45_ENERGY_600x600.png"
+  },
+  {
+    "names": [
+      "Energy Bremen",
+      "ENERGY B"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/40b6150d-c778-40c4-b5fb-ce4b92d033fa/1342_ENERGY_B_600x600.png"
+  },
+  {
+    "names": [
+      "Energy Sachsen",
+      "ENERGY C"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/df4c169d-ce20-4664-8278-972c2eef3a73/D3CE_ENERGY_C_600x600.png"
+  },
+  {
+    "names": [
+      "Erf Jess"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/01dbe700-8271-4c2d-94ac-80780b518cc0/1A65_ERF_Jess_600x600.png"
+  },
+  {
+    "names": [
+      "Erf Plus",
+      "ERF"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/2cffc879-bc16-4f61-bcc3-e9c60a68f47e/1A64_ERF_600x600.png"
+  },
+  {
+    "names": [
+      "Extra Radio"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/61c51817-c336-465e-b7b8-af51969d918d/Extra-Radio_600x600.png"
+  },
+  {
+    "names": [
+      "Femotion Radio",
+      "FEMOTION"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/d31c922b-6e86-4d3d-ac7b-9b896aa7d699/1998_FEMOTION_600x600.png"
+  },
+  {
+    "names": [
+      "Hamburger Lokalradio",
+      "HLRdigi"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/e75f9a69-0a7f-4f0f-9450-635421fe0ef8/105C_HLRdigi_600x600.png"
+  },
+  {
+    "names": [
+      "Hellweg Radio"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/a132dede-5c0c-461c-ad62-331888cb66f3/Hellweg+Radio.png"
+  },
+  {
+    "names": [
+      "Hitradio Antenne 1",
+      "antenne1"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7ff1dbec-47ea-43a3-b998-6ffcba821905/D30A_antenne1_600x600.png"
+  },
+  {
+    "names": [
+      "Hitradio Ohr",
+      "HIT OHR"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/0df24c97-8af3-48dc-bf3d-7ce8176ba82d/D40D_HIT_OHR_600x600.png"
+  },
+  {
+    "names": [
+      "Jam FM"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/9062c153-bbd2-43fe-ab54-edace2fd1c54/10B2_JAM_FM_600x600px.png"
+  },
+  {
+    "names": [
+      "Joke FM"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/3e90de67-e527-4e4f-b1a0-eaec08204a48/1464_JOKE+FM_600x600.png"
+  },
+  {
+    "names": [
+      "Kiss FM"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/fea26fdb-fd46-4983-8d48-98817d791e34/KISS+FM_600x600.png"
+  },
+  {
+    "names": [
+      "Kiss FM – NRW"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/fea26fdb-fd46-4983-8d48-98817d791e34/KISS+FM_600x600.png"
+  },
+  {
+    "names": [
+      "Klassik Radio",
+      "KLASSIK"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/0e903a03-19ce-4fff-89d9-eb7748ba7a95/D75B_KLASSIK_600x600.png"
+  },
+  {
+    "names": [
+      "Kulthitradio",
+      "Kulthit"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/6e8234e7-910f-4626-b2af-2f7b1df94d3e/1A98_Kulthit_600x600.png"
+  },
+  {
+    "names": [
+      "Leibniz FM"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7b3ae63f-fbcd-4023-a128-9c60e6ef9885/Leibniz.fm.png"
+  },
+  {
+    "names": [
+      "Maximal Radio"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/b203a2cf-270f-4182-8d81-598a31ce8007/MAXIMAL_600x600.jpg"
+  },
+  {
+    "names": [
+      "Mega 80s"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/975bf10a-4946-4c22-8e97-24f7bd0fab14/141F_MEGA_80s_600x600.jpg"
+  },
+  {
+    "names": [
+      "Megaradio Mix",
+      "MEGAmix"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/c831a923-19b5-4f1e-964b-18e2719f3499/131A_MEGAmix_600x600.jpg"
+  },
+  {
+    "names": [
+      "Nius Radio"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/ef5db3a1-ae3b-4538-9293-97620b7b718f/NIUS+%E2%80%93+Das+Radio_600x600.png"
+  },
+  {
+    "names": [
+      "Nostalgie",
+      "NOSTALGI"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/d0ff3481-74f8-4b99-9e1f-d3fd983b67da/122A_NOSTALGI_600x600.png"
+  },
+  {
+    "names": [
+      "Nordseewelle",
+      "NORDSEE"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/67e6ec91-df1a-4b2e-b9c4-ad674e745b20/1888_NORDSEE_600x600.png"
+  },
+  {
+    "names": [
+      "NRW 1"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/14d1c777-d06f-4227-984c-f6b7c1e9e8b5/149E_NRW1_600x600.png"
+  },
+  {
+    "names": [
+      "Okerwelle 104,6"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/05ab0c84-5b66-489f-a5d9-c23d7649536f/Okerwlle.png"
+  },
+  {
+    "names": [
+      "Oldenburg Eins"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/1235da91-1f47-46a0-8d79-b7c765fd24ec/oldenburg+eins.png"
+  },
+  {
+    "names": [
+      "Oldie Antenne"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/9129a5d8-0d6a-4b0b-af1b-f243361bbf76/OLDIE+ANTENNE_600x600.png"
+  },
+  {
+    "names": [
+      "OS-Radio 104,8"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/035521a9-e8cf-4598-aa32-c0c3f4d88788/OS-Radio+104%2C8.png"
+  },
+  {
+    "names": [
+      "Radio 21"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7d5fbf8e-148a-4049-818f-1c28d13f59c1/D38A_RADIO_21_600x600.png"
+  },
+  {
+    "names": [
+      "Radio 21 NRW"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/02e63bb0-68ae-47a4-828d-ec2bbddb7fdb/1E98_RADIO_21_600x600.png"
+  },
+  {
+    "names": [
+      "Radio38"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/98e64261-74ea-4f3b-9238-bf5a35d80aa6/Radio38_600x600.png"
   },
   {
     "names": [
       "Radio 7"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/4/44/Radio-7_logo_wide-300x225.png",
-    "source": "https://commons.wikimedia.org/wiki/File:Radio-7_logo_wide-300x225.png",
-    "credit": "Radio 7 · Copyrighted free use"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/ffa7a80b-e8f1-4f99-9e82-9c5aef70da8a/DF0B_Radio_7_600x600.png"
   },
   {
     "names": [
-      "SR 1",
-      "SR 1 Europawelle"
+      "Radio Aktiv"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b4/SR1.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:SR1.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/13c13ecf-e431-494b-bd26-516c90d2d9c6/radio+aktiv.png"
   },
   {
     "names": [
-      "SR 2",
-      "SR 2 KulturRadio"
+      "Radio Arabella Bayern"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/a/af/SR2.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:SR2.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/fbdc2fbf-18cd-4f10-a9f1-e0bbaede85ed/Arabella+Bayern_600x600.png"
   },
   {
     "names": [
-      "SR 3",
-      "SR 3 Saarlandwelle"
+      "Radio Arabella München"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/SR3.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:SR3.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/13314bdb-7d4f-43c3-b3ee-5270814ce57c/Arabella+M%C3%BCnchen_600x600.png"
   },
   {
     "names": [
-      "DASDING"
+      "Radio Bollerwagen",
+      "BOLLERWA"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/8/82/Dasding_Logo_2022.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Dasding_Logo_2022.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/6cb564c2-e5a1-40b9-912a-b3726f908c92/1468_BOLLERWA_600x600.png"
   },
   {
     "names": [
-      "bigFM",
-      "bigFM BW"
+      "Radio Bob!",
+      "RADIO BOB! national",
+      "BOB!"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/BIGFM_NEW_LOGO_2019.png",
-    "source": "https://commons.wikimedia.org/wiki/File:BIGFM_NEW_LOGO_2019.png",
-    "credit": "Pooltime741 · CC BY-SA 4.0"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/0096d63d-8414-4425-a064-59e69bac1317/15DD_BOB%21_600x600.png"
   },
   {
     "names": [
-      "Klassik Radio"
+      "Radio Bob! Schleswig-Holstein",
+      "BOB SH"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Klassik_Radio_Logo_2020.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Klassik_Radio_Logo_2020.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/379c6730-31d9-4ce7-9555-1e0a8c944fa3/D3EA_BOB_SH_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Brocken",
+      "Brocken"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/2085d20e-f84f-4c8e-972c-ec87e29a6ff1/D3D8_Brocken_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Brocken Dessau-Roßlau-Wittenberg",
+      "Bro DE"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7b23b6b4-58f3-4a78-8f99-e6136d2ad97e/D5D8_Bro_DE_600x600.jpg"
+  },
+  {
+    "names": [
+      "Radio Brocken Halle (Saale)",
+      "Bro HAL"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/ed4a30bd-ee10-442e-87b8-2469827cc99b/D6D8_Bro_HAL_600x600.jpg"
+  },
+  {
+    "names": [
+      "Radio Brocken Magdeburg/Harz",
+      "Bro MD"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/02b0b884-1366-47fa-8c55-50a92c306f39/D9D8_Bro_MD_600x600.jpg"
+  },
+  {
+    "names": [
+      "Radio ffn",
+      "ffn"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/69b66bd0-e1c8-4a56-bf53-5fae6bd2d5ca/D388_ffn_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Flensburg",
+      "Radio Fl"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/cb99a37c-9b0c-4359-9169-93566da1a03d/14E8_Radio_Fl_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Frankfurt",
+      "Frankfurt"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/b16b077c-b8eb-4458-a065-be9bbe2fc436/1069_Frankfurt_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Gold",
+      "GOLD"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/9539cdd6-0229-4af5-8102-5185ff3a96c5/1736_GOLD_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Hannover"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/3fa725bc-9c39-4d5e-89d1-46e3f61aaea4/Radio_Hannover_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Holiday",
+      "Holiday"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/210544c3-6b72-4340-b1e1-65da8ce5a0c2/1698_Holiday_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Horeb",
+      "horeb"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/86522f7b-e55d-4419-9e1f-7afde82c9eca/D01C_horeb_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Jade"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7f7bfe6b-1189-4793-b7cd-60f2f70247f1/Radio+Jade.png"
+  },
+  {
+    "names": [
+      "Radio Lippewelle Hamm"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/4a651928-be88-46e0-8600-9639e0a21161/Lippewelle+Hamm.png"
+  },
+  {
+    "names": [
+      "Radio Melodie",
+      "MELODIE"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/42c25627-35ae-4761-92b0-57fc89e9e6d1/101B_MELODIE_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Mittelweser"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/37e20bb5-9034-478d-9a62-59442a5c199c/RadioMittelweser_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Mixtape"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/d90c14ed-aedb-4b18-9c05-f87af0d0d02c/Radio+Mixtape.png"
+  },
+  {
+    "names": [
+      "Radio MK"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/b97d1ede-4f91-45e9-873c-76699c85fef7/Radio+MK.png"
+  },
+  {
+    "names": [
+      "Radio MusicStar"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/b0e2a30c-ecad-4566-b0b8-8e218b926d34/Radio+MusicStar_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Oberland"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/376f62b8-693e-4a3b-8868-4922b2582a37/RADIO+OBERLAND_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Osnabrück"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/940d0b3e-203d-4109-b40c-5c2083cf58b4/Radio+Osnabr%C3%BCck_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Ostfriesl"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/47aea84f-5997-49e1-bab8-ab675844fb2b/Radio+Ostfriesl..png"
+  },
+  {
+    "names": [
+      "Radio Ostrock",
+      "OSTROCK"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/24219fd3-f5dd-4294-a532-bd2f469ac371/1EC1_OSTROCK_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Paradiso",
+      "PARADISO"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/596ba1a2-f9e5-47bd-a6d7-99aa745fad26/1021_PARADISO_600x600.png"
+  },
+  {
+    "names": [
+      "Radio PSR",
+      "PSR C"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/0e3d37cf-5379-4954-9f2b-71a2ad320abf/D3C8_PSR_C_600x600.png"
   },
   {
     "names": [
       "Radio Regenbogen",
       "REGENBOGEN"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/7/72/Radio_Regenbogen.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Radio_Regenbogen.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/13a42ff0-57ce-4a44-bc7f-d9c6f074d1ab/REGNBOGN_600x600.jpg"
   },
   {
     "names": [
-      "Regenbogen 2"
+      "Radio Salü",
+      "SALUE"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Regenbogen_2_Logo_2023.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Regenbogen_2_Logo_2023.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/202deb7d-d6dc-4926-9318-f42dbd51b9de/1EBA_SALUE_600x600.png"
   },
   {
     "names": [
-      "antenne 1",
-      "Hitradio antenne 1"
+      "Radio Saw"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Hitradio_Antenne_1_Logo_2017.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Hitradio_Antenne_1_Logo_2017.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/8b3a4ebd-9cfd-4fba-be00-7cd6a3116b75/SAW_600x600.png"
   },
   {
     "names": [
-      "Absolut TOP"
+      "Radio Saw Anhalt / Wittenberg"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Absolut_Top_Logo_2020.png",
-    "source": "https://commons.wikimedia.org/wiki/File:Absolut_Top_Logo_2020.png"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7a747553-f9c9-4ce9-aa7a-931a432e4611/SAW+Anhalt-Wittenberg_600x600.png"
   },
   {
     "names": [
-      "Absolut Classics"
+      "Radio Saw Halle / Leipzig"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Absolut_Classics_Logo_2026.png",
-    "source": "https://commons.wikimedia.org/wiki/File:Absolut_Classics_Logo_2026.png"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/189c1057-12f0-4c7a-bfee-74c01110518d/SAW+Halle-Leipzig_600x600.png"
   },
   {
     "names": [
-      "Absolut Bella"
+      "Radio Saw Harz / Niedersachsen"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Absolut_Bella_Logo_2017.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Absolut_Bella_Logo_2017.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/8ed6de5a-4834-45da-bce1-fbb8890f5213/SAW+Harz-Niedersachsen_600x600.png"
   },
   {
     "names": [
-      "Absolut relax"
+      "Radio Saw Magdeburg / Altmark"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Logo_Absolut_relax.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Logo_Absolut_relax.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/1b416883-3b06-416f-bd93-4c9c7e6ebc99/SAW+MD-Altm_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Schlagerparadies"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/4afaab11-63ae-414a-99a4-c4837cbc8524/10C3_SCHLAGER_600X600.png"
+  },
+  {
+    "names": [
+      "Radio Seefunk",
+      "SEEFUNK"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/9eac090a-8039-457f-8701-d10c0472d730/140A_SEEFUNK_600x600.png"
+  },
+  {
+    "names": [
+      "Radio Teddy",
+      "TEDDY"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/c3fe9973-774c-4ee3-8906-f4e8bbf15b70/1B2E_TEDDY_600x600.png"
   },
   {
     "names": [
       "Radio Ton"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Radio_Ton_Logo_2023.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Radio_Ton_Logo_2023.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/aabaa94d-f818-43a6-a511-ce16eca7c53b/D70D_RadioTon_600x600.png"
   },
   {
     "names": [
-      "OLDIE ANTENNE"
+      "Radio TOP FM"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Oldie_Antenne_Logo_2021.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Oldie_Antenne_Logo_2021.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/117284a4-fa81-492a-a721-5358562c4563/Radio+TOP+FM_600_600.png"
   },
   {
     "names": [
-      "ANTENNE NRW"
+      "Radio Tonkuhle"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/8/82/Antenne_NRW_Logo_2025.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:Antenne_NRW_Logo_2025.svg"
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/2f411a8b-d735-4811-a67c-03cc41a1e13b/Radio+Tonkuhle.png"
+  },
+  {
+    "names": [
+      "Radio Zusa"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/346e0486-9c5b-4333-9b83-fb083f8cc343/Radio+ZuSa.png"
+  },
+  {
+    "names": [
+      "Rock FM"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/ce1b2f25-4c65-4fef-95e9-8422282185b0/ROCK+FM+_600x600.jpg"
+  },
+  {
+    "names": [
+      "Rockland"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/1b913234-f2d1-4eff-af7a-bf525311514f/Rockland_600x600.png"
+  },
+  {
+    "names": [
+      "RPR 1"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/b5156539-a326-49b4-9f1f-f3ab39065965/RPR1_600x600.png"
+  },
+  {
+    "names": [
+      "RTL Radio"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/0961b2df-03e5-4ab4-8b86-da6b6661b115/RTL_RADIO_600x600.png"
+  },
+  {
+    "names": [
+      "Rundfunkkombinat",
+      "kombinat"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/c8a0bda2-daae-47f6-8bb0-f88ec9d388a5/1CC8_kombinat_600x600.png"
+  },
+  {
+    "names": [
+      "R.SA",
+      "R.SA C"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/61d3156b-566c-4e8c-aaba-65c8622b8a70/14C2_R.SA_C_600x600.png"
+  },
+  {
+    "names": [
+      "R.SH"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/ebc473ce-f56c-4fe4-9183-93dbb0a89ea6/D3E8_RSH_600x600.png"
+  },
+  {
+    "names": [
+      "Saarfunk 1",
+      ".SAARF1"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/7eb912a3-ebed-457a-91d7-4aac1394a900/1FBC_.SAARF1_600x600.png"
+  },
+  {
+    "names": [
+      "Saarfunk 3",
+      ".SAARF3"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/36b9b69e-f41f-4efa-837a-59274ac5eefa/1FBD_.SAARF3_600x600.png"
+  },
+  {
+    "names": [
+      "Schlager Radio"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/75d663ef-5944-46b0-b1c6-a77e4ca657d0/1735_Schlager_600x600.png"
+  },
+  {
+    "names": [
+      "Schlager Radio +"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/211f04e1-a4c9-4e00-8239-c7bbf2b9909f/DA3B_Schlager_600x600.png"
+  },
+  {
+    "names": [
+      "Schlagerplanet Radio"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/e98bdaf8-6192-4ecf-8623-a53e0e78412f/10CB_Schlager_600x600.png"
+  },
+  {
+    "names": [
+      "Schwarzwaldradio",
+      "Schwarzw"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/b18fb7e0-d8c4-4077-a4b0-a7aa2480db2a/100D_Schwarzw_600x600.png"
+  },
+  {
+    "names": [
+      "Secondradio",
+      "SR"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/37179be4-a8b4-4437-859e-82acd0c6e207/10C2_SR_600x600.png"
+  },
+  {
+    "names": [
+      "Sportradio",
+      "SPORT"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/603e449f-4610-48d8-acb8-64b62e8798af/12CA_SPORT_600x600.png"
+  },
+  {
+    "names": [
+      "SR 1",
+      "SR 1 Europawelle"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/1568d3fd-96a6-4fb2-a489-01cb3ac0c14d/D3B1_SR_1_600x600.png"
+  },
+  {
+    "names": [
+      "SR 3",
+      "SR 3 Saarlandwelle"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/8497b5c3-be66-4283-9b8a-d97945c409a3/D3B3_SR_3_600x600.png"
+  },
+  {
+    "names": [
+      "SR Kultur"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/fc256760-9676-45c9-91bd-6f919f96f10d/SRkultur_600x600.png"
+  },
+  {
+    "names": [
+      "SR Unserding"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/6d501341-f3af-4aa1-b624-13e5e62984c9/SRUNSERDING_600x600.png"
+  },
+  {
+    "names": [
+      "Star FM"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/96fac89d-c328-4523-8833-7af719455686/STAR+FM_600x600px.png"
+  },
+  {
+    "names": [
+      "Star*Sat Radio",
+      "STARSAT"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/4b89ce25-b4a2-4f95-9ba1-fdee4d7acd08/1737_STARSAT_600x600.png"
+  },
+  {
+    "names": [
+      "Stadtradio Göttingen"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/41078ecd-645a-420d-8096-18a314ebf76b/StadtRadio+Goe.png"
+  },
+  {
+    "names": [
+      "Sunshine Live",
+      "sunshine"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/972c0107-08d0-4626-8144-433f423504b5/15DC_sunshine_600x600.png"
+  },
+  {
+    "names": [
+      "SWR1",
+      "SWR1 BW",
+      "SWR 1 Baden-Württemberg",
+      "SWR1 Baden-Württ.",
+      "SWR1 RP",
+      "SWR1 Rheinland-Pfalz"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/168b1750-ae92-43f6-ba59-4cb2cc007ff8/SWR1_600x600.png"
+  },
+  {
+    "names": [
+      "SWR2"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/37a5d615-2e8d-4f2c-a128-db9b1cc4b756/D3A2_SWR2_600x600.png"
+  },
+  {
+    "names": [
+      "SWR3"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/580c814f-5531-4ee6-a136-27f66f8ea6d3/D3A3_SWR3_600x600.png"
+  },
+  {
+    "names": [
+      "SWR4",
+      "SWR4 BW",
+      "SWR4 Baden-Württemberg",
+      "SWR4 RP",
+      "SWR4 Rheinland-Pfalz"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/5c6aef68-64de-4048-97f1-9a67c179e1f3/SWR4_600x600.png"
+  },
+  {
+    "names": [
+      "SWR Aktuell",
+      "SWR Aktu"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/51bc78b5-9d6a-4414-9220-17310d4a7fef/D3A6_SWR+Aktu_600x600.png"
+  },
+  {
+    "names": [
+      "Toggo Radio",
+      "TOGGO"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/0c1bb45d-7ba9-4bbe-94a3-3dfe933c7d15/1298_TOGGO_600x600.png"
+  },
+  {
+    "names": [
+      "The Wolf"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/e535a94a-fc00-4cff-9e40-b720de72ee8c/THE_WOLF_COUNTRY_600x600.png"
+  },
+  {
+    "names": [
+      "WDR Maus"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/c9343edd-b4dc-455e-a1a0-149393261c97/DF95_WDR+Maus_600x600.png"
+  },
+  {
+    "names": [
+      "1a Deutsche Hits"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/fdf23361-d7a9-46b0-a4de-76da795503bc/1A+Deutsche+Hits_600x600.png"
+  },
+  {
+    "names": [
+      "80er Radio Harmony",
+      "harmony"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/6508a214-69e1-47e8-a0af-6c142efa86be/1364_harmony_600x600.png"
+  },
+  {
+    "names": [
+      "80er 90er OLDIE HH"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/00c94fd2-66cf-4734-a3c6-d4bd6964d16e/8090er+OLDIE+HH_600x600.png"
+  },
+  {
+    "names": [
+      "80s80s Radio",
+      "80s80s"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/a5add340-209c-47cb-a64b-f4d0caa89afa/1057_80s80s_600x600.png"
+  },
+  {
+    "names": [
+      "89.0 RTL"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/197f82a6-3b6e-4a92-b18e-27c8248447a0/D0DB_89.0+RTL_600x600.png"
+  },
+  {
+    "names": [
+      "89.0 RTL In The Mix",
+      "InTheMix"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/4ee94d72-de27-487e-8129-cb98267570c7/15DA_InTheMix_600x600.png"
+  },
+  {
+    "names": [
+      "90.vier"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/cd3b9d87-5fe7-4378-999c-646eb970c87c/178F_90.vier_600x600.png"
+  },
+  {
+    "names": [
+      "90s90 Radio",
+      "90s90s"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/c32e9f3b-0a7b-4c67-b876-03f7022d366b/12E9_90s90s_600x600.png"
+  },
+  {
+    "names": [
+      "90s90s Dance Radio",
+      "90sDancL"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/a23c6b03-2580-4a9c-a7e9-57640f340338/13C4_90sDancL_600x600.png"
+  },
+  {
+    "names": [
+      "94.3 RS2"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/5fa20bad-dce6-42f4-816c-80bf06dd6a70/D32B_94.3_rs2_600x600.png"
+  },
+  {
+    "names": [
+      "95.5 Charivari"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/13b861f6-04cd-4a4a-9939-b14b8096fee2/Charivari_600x600.png"
+  },
+  {
+    "names": [
+      "104.6 RTL"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/663b21fa7da4890862aa34da/4ad2aff0-6226-4ef9-bb4e-76776ad1adfc/D42A_104.6RTL_600x600px.png"
   }
 ]

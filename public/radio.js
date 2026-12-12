@@ -18,7 +18,7 @@ let editing = null;
 let busy = false;
 
 const logoCatalog = new Map();
-const logoKey = name => name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+const logoKey = name => name.normalize('NFKD').toLowerCase().replace(/\+/g, 'plus').replace(/[^a-z0-9]/g, '');
 
 const logoCatalogReady = fetch('/station-logos.json').then(response => {
   if (!response.ok) return [];
@@ -192,10 +192,6 @@ function renderLogoChoice() {
   removeLogo.disabled = hasUpload;
   get('remove-logo-option').hidden = !chosen && !hasManualLogo;
   get('logo-credit').hidden = !chosen || hasUpload || removeLogo.checked || hasManualLogo;
-  if (chosen) {
-    get('logo-source').href = chosen.source;
-    get('logo-attribution').textContent = chosen.credit ? ' · ' + chosen.credit : '';
-  }
 }
 
 station.addEventListener('change', syncLogoChoice);

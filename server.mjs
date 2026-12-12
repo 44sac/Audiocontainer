@@ -203,7 +203,7 @@ async function route(req, res) {
 const server = createServer({ headersTimeout: 10000, requestTimeout: 15000 }, (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; img-src data: https://upload.wikimedia.org; connect-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'none'");
+  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; img-src data: https://images.squarespace-cdn.com; connect-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'none'");
   route(req, res).catch(failure => {
     if (!res.headersSent && !res.destroyed) {
       json(res, failure.status || 500, { error: failure.status ? failure.message : 'Interner Fehler.' });
