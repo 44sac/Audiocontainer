@@ -42,11 +42,9 @@ Erwartet wird `{"ok":true,"mode":"demo"}` oder im Hardwarebetrieb `{"ok":true,"m
        docker compose -f compose.yaml -f compose.hardware.yaml up -d --build
        docker compose -f compose.yaml -f compose.hardware.yaml logs -f
 
-Öffne **DAB-Monkeyboard** über die LAN-Adresse des Dienstes. Unter den fünf Kacheln steht die Senderliste mit Index, Frequenz und Sendername. Über **Bearbeiten** wählst du einen Sender aus der Liste und kannst Kachelfarbe und Senderlogo speichern. Unterstützt sind PNG, JPEG und WebP bis 128 KiB. Docker speichert die Kacheln im Volume `radio-config`.
+Öffne **DAB-Monkeyboard** über die LAN-Adresse des Dienstes. Unter den fünf Kacheln steht die Suchlaufliste. Über **Suchlauf starten** liest du die Sender erneut ein. Über **Bearbeiten** wählst du einen Sender aus der Liste und kannst Kachelfarbe und Senderlogo speichern. Unterstützt sind PNG, JPEG und WebP bis 128 KiB. Docker speichert die Kacheln im Volume `radio-config`.
 
 Bei einem Update halte den Hardware-Container an und baue die Monkeyboard-Steuerung mit den bereits heruntergeladenen Herstellerarchiven neu, bevor du den Container mit `up -d --build` startest. [Build-Anleitung für DAB Pro](monkeyboard/README.md)
-
-Beim Start verwendet die Steuerung die gespeicherte Senderliste der Platine. Bei leerer Liste startet sie automatisch einen vollständigen Suchlauf. Mit `MONKEYBOARD_SCAN_ON_START=1` in `.env` kannst du einen vollständigen Suchlauf beim nächsten Start auslösen. Er baut die Senderliste der Platine neu auf. Setze den Wert anschließend wieder auf `0`, wenn du die Liste bei späteren Starts wiederverwenden willst. Die Frequenzspalte zeigt die beim Suchlauf ermittelte Frequenz des Ensembles. Ein Strich bedeutet, dass dafür kein eindeutiger Wert vorliegt.
 
 Der Audiocontainer speichert die Senderzuordnung nach Namen. Beim Antippen ermittelt er den aktuellen DAB-Index aus der Senderliste. Bei identischen Namen wird der erste Eintrag der Liste gewählt. Nach der Senderwahl zeigt die Seite Sendername, DAB-Bitrate und Feldstärke in Prozent an. Sobald FFmpeg Audio liefert, steht der Stream unter `/radio/live.mp3` bereit.
 

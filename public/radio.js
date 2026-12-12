@@ -3,6 +3,7 @@ const programmes = get('programmes');
 const status = get('status');
 const signal = get('signal');
 const audio = get('audio');
+const scan = get('scan');
 const catalogStatus = get('catalog-status');
 const editor = get('editor');
 const station = get('station');
@@ -63,13 +64,10 @@ function renderTiles() {
   renderStatus();
 }
 
-const frequencyFormat = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-
 function renderCatalog() {
-  const rows = (catalog ?? []).map(({ index, frequencyKHz, name }) => {
+  const rows = (catalog ?? []).map(({ index, name }) => {
     const row = document.createElement('tr');
     row.insertCell().textContent = index;
-    row.insertCell().textContent = frequencyKHz ? frequencyFormat.format(frequencyKHz / 1000) : '—';
     row.insertCell().textContent = name;
     return row;
   });
@@ -89,6 +87,8 @@ function renderStatus() {
     play.setAttribute('aria-pressed', String(current?.selected === preset.id
       && current.signal?.name.normalize() === preset.name.normalize()));
   });
+  scan.hidden = current?.mode === 'demo';
+  scan.disabled = !current || Boolean(changing);
   const info = current?.signal;
   signal.hidden = !info;
   signal.textContent = info ? [
@@ -198,6 +198,21 @@ get('preset-form').addEventListener('submit', async event => {
     editorStatus.textContent = failure.message;
   } finally {
     save.disabled = false;
+  }
+});
+
+scan.addEventListener('click', async () => {
+  busy = true;
+  renderStatus();
+  let failureMessage = '';
+  try {
+    applyStatus(await api('scan', 'POST', {}));
+  } catch (failure) {
+    failureMessage = failure.message;
+  } finally {
+    busy = false;
+    renderStatus();
+    if (failureMessage) catalogStatus.textContent = failureMessage;
   }
 });
 

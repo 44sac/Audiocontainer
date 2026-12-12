@@ -1,64 +1,20 @@
 --- Keystone_DAB.c
 +++ Keystone_DAB.c
-@@ -10,4 +10,8 @@
+@@ -10,4 +10,6 @@
  #include "KeyStoneCOMM.h"
  #include <locale.h>
 +#include <sys/time.h>
 +#include <time.h>
-+#include <map>
-+#include <string>
  
  
-@@ -18,4 +22,48 @@
+@@ -18,4 +20,6 @@
  const char* OutputEnsemble = "Ensemble.txt";
  const char* OutputList = "list.txt";
 +static int lastStrength = -1;
 +static int lastBitrate = -1;
-+static std::map<unsigned, int> ensembleFrequencies;
-+
-+static unsigned EnsembleId(long index)
-+{
-+  unsigned char component;
-+  uint32 service;
-+  uint16 ensemble;
-+  return GetProgramInfo(index, &component, &service, &ensemble) && ensemble != 65535 ? ensemble : 0;
-+}
-+
-+static void LoadFrequencies(void)
-+{
-+  const char *path = getenv("MONKEYBOARD_FREQUENCIES_FILE");
-+  FILE *input = path && *path ? fopen(path, "r") : NULL;
-+  if (!input) return;
-+  unsigned ensemble;
-+  int frequency;
-+  while (fscanf(input, "%u %d", &ensemble, &frequency) == 2) {
-+    if (ensemble > 0 && ensemble < 65535 && frequency >= -1 && frequency <= 40) {
-+      ensembleFrequencies[ensemble] = frequency;
-+    }
-+  }
-+  fclose(input);
-+}
-+
-+static void SaveFrequencies(void)
-+{
-+  const char *path = getenv("MONKEYBOARD_FREQUENCIES_FILE");
-+  if (!path || !*path) return;
-+  const std::string temporary = std::string(path) + ".tmp";
-+  FILE *output = fopen(temporary.c_str(), "w");
-+  if (!output) {
-+    perror("DAB frequency cache");
-+    return;
-+  }
-+  for (const auto &entry : ensembleFrequencies) fprintf(output, "%u %d\n", entry.first, entry.second);
-+  const bool written = !ferror(output);
-+  const bool closed = fclose(output) == 0;
-+  if (written && closed && rename(temporary.c_str(), path) == 0) return;
-+  unlink(temporary.c_str());
-+  fprintf(stderr, "Cannot save DAB frequency cache.\n");
-+}
  
  
-@@ -47,23 +95,20 @@
+@@ -47,23 +51,20 @@
    fprintf(rate, "\n");
    fclose(rate);
 -
@@ -94,7 +50,7 @@
 -  fclose(text);
    
    if(GetProgramName(0, playindex, 1, buff)!=true) {
-@@ -79,38 +124,181 @@
+@@ -79,38 +80,150 @@
    fclose(name);
      
 +  buff[0] = L'\0';
@@ -150,10 +106,7 @@
 +  }
 +  wchar_t name[300];
 +  for (long index = 0; index < count; ++index) {
-+    if (!GetProgramName(0, index, 1, name)) continue;
-+    const auto found = ensembleFrequencies.find(EnsembleId(index));
-+    const int frequency = found == ensembleFrequencies.end() ? -1 : found->second;
-+    fprintf(list, "%ld\t%d\t%ls\n", index, frequency, name);
++    if (GetProgramName(0, index, 1, name)) fprintf(list, "%ld %ls\n", index, name);
 +  }
 +  const bool written = !ferror(list);
 +  const bool closed = fclose(list) == 0;
@@ -167,7 +120,7 @@
 +  return state == 1 || state == 4 || state == 5;
 +}
 +
-+static const char *DoScan(bool full = false)
++static const char *DoScan(void)
 +{
 +  int state = GetPlayStatus();
 +  if (state == 0 || state == 2) {
@@ -179,17 +132,13 @@
 +    if (state != 3) return "ERR scan stop\n";
 +  }
 +
-+  long previousCount = full ? 0 : GetTotalProgram();
-+  if (!ScanInProgress(state)) {
-+    const bool started = full ? DABAutoSearch(0, 40) : DABAutoSearchNoClear(0, 40);
-+    // The board can accept the command without returning an acknowledgement.
-+    if (!started && !ScanInProgress(GetPlayStatus())) return "ERR scan start\n";
++  if (!ScanInProgress(state) && !DABAutoSearchNoClear(0, 40)) {
++    // The command can reach the board even if its serial acknowledgement is lost.
++    if (!ScanInProgress(GetPlayStatus())) return "ERR scan start\n";
 +  }
-+  if (full) ensembleFrequencies.clear();
 +
 +  const time_t deadline = time(NULL) + 165;
 +  int invalidReplies = 0;
-+  int previousFrequency = -1;
 +  while (time(NULL) < deadline) {
 +    usleep(100000);
 +    state = GetPlayStatus();
@@ -198,31 +147,7 @@
 +      continue;
 +    }
 +    invalidReplies = 0;
-+    if (!ScanInProgress(state)) {
-+      if (!WriteProgramList()) return "ERR scan list\n";
-+      SaveFrequencies();
-+      return "OK scan\n";
-+    }
-+    if (state != 1) continue;
-+
-+    const int frequency = GetFrequency();
-+    const long count = GetTotalProgram();
-+    // Only assign new ensembles observed while the receiver stays on one block.
-+    if (frequency >= 0 && frequency <= 40 && frequency == previousFrequency && previousCount >= 0 && count > previousCount) {
-+      std::map<unsigned, int> observed;
-+      for (long index = previousCount; index < count; ++index) {
-+        const unsigned ensemble = EnsembleId(index);
-+        if (ensemble) observed[ensemble] = frequency;
-+      }
-+      if (GetFrequency() == frequency) {
-+        for (const auto &entry : observed) {
-+          const auto existing = ensembleFrequencies.emplace(entry.first, entry.second);
-+          if (!existing.second && existing.first->second != frequency) existing.first->second = -1;
-+        }
-+      }
-+    }
-+    previousFrequency = frequency;
-+    previousCount = count;
++    if (!ScanInProgress(state)) return WriteProgramList() ? "OK scan\n" : "ERR scan list\n";
 +  }
 +  return "ERR scan timeout\n";
 +}
@@ -306,7 +231,7 @@
 +}
  
  int main(int argc, char *argv[])
-@@ -119,9 +307,8 @@
+@@ -119,9 +232,8 @@
  setlocale(LC_ALL, "");
  
 -unsigned long int program = 1, totalProgram;
@@ -318,7 +243,7 @@
 +time_t metricsUpdated = 0;
  
   
-@@ -134,32 +321,29 @@
+@@ -134,32 +246,29 @@
  }
  
 -wprintf(L"channel=%u, port=%d\n", program, portno); 
@@ -371,27 +296,22 @@
 +  return 1;
  }
  		
-@@ -171,15 +355,20 @@
+@@ -171,15 +280,16 @@
  }
  
 -if (totalProgram<0) {
--  fprintf(stderr, "No programs on the module, starting scan.\n");
++if (totalProgram <= 0) {
+   fprintf(stderr, "No programs on the module, starting scan.\n");
 -  DoScan();
 -}
 -
 -//DoScan();
-+LoadFrequencies();
-+const char *scanOnStart = getenv("MONKEYBOARD_SCAN_ON_START");
-+const bool fullAtStart = totalProgram == 0 || (scanOnStart && strcmp(scanOnStart, "1") == 0);
-+bool listWritten = false;
-+if (totalProgram <= 0 || fullAtStart) {
-+  fprintf(stderr, "Starting DAB scan.\n");
-+  const char *result = DoScan(fullAtStart);
++  const char *result = DoScan();
 +  fprintf(stderr, "Initial DAB scan: %s", result);
-+  listWritten = strcmp(result, "OK scan\n") == 0;
 +  totalProgram = GetTotalProgram();
++} else if (!WriteProgramList()) {
++  fprintf(stderr, "Cannot write DAB station list.\n");
 +}
-+if (!listWritten && !WriteProgramList()) fprintf(stderr, "Cannot write DAB station list.\n");
  		
  if (program > 0) {
    if (program <= totalProgram) {
@@ -399,7 +319,7 @@
 -    datarate = 0;
    }
    else {
-@@ -192,26 +381,15 @@
+@@ -192,26 +302,15 @@
  			
  while(1) {
 -	GetPlayStatus();
@@ -437,7 +357,7 @@
 +
  	if(GetProgramText(buff)==0) {
  		FILE *text;				//Write radiotext
-@@ -221,131 +399,11 @@
+@@ -221,131 +320,11 @@
  	}
  
 -	if (MotQuery()) {

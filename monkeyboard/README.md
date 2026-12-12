@@ -32,7 +32,7 @@ Der Build verwendet Debian Bookworm und prüft Bibliotheken und Symbole vor der 
 
 ## Sender wählen
 
-Sende den nullbasierten Dezimalindex und ein LF. Der Dienst antwortet bei erfolgreichem Aufruf der Herstellerbibliothek z. B. mit `OK 0` und schließt die Verbindung. `ERR index` bedeutet, dass es diesen Eintrag in der Senderliste nicht gibt. `ERR tune` bedeutet, dass die Bibliothek die Umschaltung abgelehnt hat. Den Pfad zu `list.txt` schreibt der Launcher ins Container-Log. Jede Zeile enthält den nullbasierten Senderindex, den Frequenzindex der Herstellerbibliothek und den Sendernamen, getrennt durch Tabulatoren. `-1` steht für eine unbekannte Frequenz. Bei leerer Liste startet die Steuerung einen Suchlauf. Mit `S` und LF lässt sich ein ergänzender Suchlauf auslösen.
+Sende den nullbasierten Dezimalindex und ein LF. Der Dienst antwortet bei erfolgreichem Aufruf der Herstellerbibliothek z. B. mit `OK 0` und schließt die Verbindung. `ERR index` bedeutet, dass es diesen Eintrag in der Senderliste nicht gibt. `ERR tune` bedeutet, dass die Bibliothek die Umschaltung abgelehnt hat. Den Pfad zu `list.txt` mit den nullbasierten Indizes schreibt der Launcher ins Container-Log. Bei leerer Liste startet die Steuerung einen Suchlauf. Mit `S` und LF lässt sich ein ergänzender Suchlauf auslösen.
 
 Für die erste Prüfung im laufenden Container:
 
