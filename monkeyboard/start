@@ -14,7 +14,13 @@ if [ ! -c /dev/ttyACM0 ] || [ ! -r /dev/ttyACM0 ] || [ ! -w /dev/ttyACM0 ]; then
     exit 1
 fi
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/monkeyboard.XXXXXX")
+work=${MONKEYBOARD_DATA_DIR:-}
+if [ -n "$work" ]; then
+    mkdir -p "$work"
+else
+    work=$(mktemp -d "${TMPDIR:-/tmp}/monkeyboard.XXXXXX")
+fi
+export LC_ALL=C.UTF-8
 cd "$work"
 printf 'Monkeyboard: Senderliste unter %s/list.txt\n' "$work" >&2
 export LD_LIBRARY_PATH="$runtime${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"

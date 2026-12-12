@@ -2,22 +2,18 @@ import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { monkeyboardTuner } from './receiver.mjs';
+import { join } from 'node:path';
+import { monkeyboardTuner, scanMonkeyboard } from './receiver.mjs';
+import { createPresetStore, readCatalog, readText, validatePreset } from './stations.mjs';
 
 const demo = process.env.RADIO_MODE === 'demo';
 const bind = process.env.RADIO_BIND || '127.0.0.1';
 const port = Number(process.env.RADIO_PORT || 9910);
 
-const stationsFile = process.env.RADIO_STATIONS || new URL(demo ? './stations.example.json' : './stations.json', import.meta.url);
-const stations = JSON.parse(readFileSync(stationsFile, 'utf8'));
-if (!Array.isArray(stations) || stations.length !== 5 || new Set(stations.map(station => station?.id)).size !== 5
-  || stations.some(station => !/^[a-z0-9-]{1,24}$/.test(station?.id || '')
-    || typeof station.name !== 'string' || !station.name.trim() || station.name.length > 64
-    || !Number.isSafeInteger(station.dabIndex) || station.dabIndex < 0 || station.dabIndex > 65535)) {
-  throw new Error('Es werden fünf Stationen mit eindeutiger ID, Name und gültigem DAB-Index erwartet.');
-}
-const tune = demo ? async () => true
-  : monkeyboardTuner(Number(process.env.MONKEYBOARD_PORT || 20000), process.env.MONKEYBOARD_TUNE_ACK);
+const presets = createPresetStore(demo);
+const dataDirectory = process.env.MONKEYBOARD_DATA_DIR;
+const controlPort = Number(process.env.MONKEYBOARD_PORT || 20000);
+const tune = demo ? async () => true : monkeyboardTuner(controlPort, process.env.MONKEYBOARD_TUNE_ACK);
 const icecast = new URL('http://127.0.0.1:' + Number(process.env.ICECAST_PORT || 8000) + '/live.mp3');
 const files = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
@@ -28,11 +24,32 @@ const files = new Map([
 let selected = null;
 let confirmation = null;
 let switching = false;
+let scanning = false;
+let scanError = null;
 let revision = 0;
 const streamPath = demo ? '/radio/demo.wav' : '/radio/live.mp3';
 
+function catalog() {
+  return demo ? presets.demoCatalog() : readCatalog(dataDirectory);
+}
+
+function signal() {
+  if (!selected) return null;
+  let bitrate = null;
+  let strength = null;
+  if (!demo && dataDirectory) {
+    const rate = /^(\d+) kbit\/s$/.exec(readText(join(dataDirectory, 'rate.txt'))?.trim() || '');
+    const raw = readText(join(dataDirectory, 'strength.txt'))?.trim() || '';
+    const field = /^\d{1,3}$/.test(raw) ? Number(raw) : NaN;
+    bitrate = rate ? Number(rate[1]) : null;
+    strength = field <= 100 ? field : null;
+  }
+  return { name: selected.name, bitrate, strength };
+}
+
 function status() {
-  return { mode: demo ? 'demo' : 'hardware', selected: selected?.id ?? null, confirmation, switching, revision, streamPath };
+  return { mode: demo ? 'demo' : 'hardware', selected: selected?.id ?? null, confirmation, switching,
+    scanning, scanError, revision, streamPath, signal: signal() };
 }
 
 function json(res, code, value) {
@@ -44,25 +61,32 @@ function error(code, message) {
   throw Object.assign(new Error(message), { status: code });
 }
 
-async function selection(req, res) {
+async function readJson(req, limit = 1024) {
   if (req.headers['sec-fetch-site'] === 'cross-site') error(403, 'Anfrage aus einer anderen Website.');
   if ((req.headers['content-type'] || '').split(';')[0] !== 'application/json') error(415, 'JSON erforderlich.');
-  if (Number(req.headers['content-length'] || 0) > 1024) error(413, 'Anfrage zu groß.');
+  if (Number(req.headers['content-length'] || 0) > limit) error(413, 'Anfrage zu groß.');
   let text = '';
   req.setEncoding('utf8');
   for await (const chunk of req.iterator({ destroyOnReturn: false })) {
     text += chunk;
-    if (text.length > 1024) { req.resume(); error(413, 'Anfrage zu groß.'); }
+    if (text.length > limit) { req.resume(); error(413, 'Anfrage zu groß.'); }
   }
-  let input;
-  try { input = JSON.parse(text); } catch { error(400, 'Ungültiges JSON.'); }
-  const station = stations.find(entry => entry.id === input?.id);
-  if (!station) error(404, 'Unbekannter Programmplatz.');
-  if (switching) error(409, 'Ein Senderwechsel läuft bereits.');
+  try { return JSON.parse(text); } catch { error(400, 'Ungültiges JSON.'); }
+}
+
+async function selection(req, res) {
+  const input = await readJson(req);
+  const preset = presets.entries().find(entry => entry.id === input?.id);
+  if (!preset) error(404, 'Unbekannter Programmplatz.');
+  if (switching || scanning) error(409, 'Das Monkeyboard ist bereits beschäftigt.');
+  const available = catalog();
+  if (!available) error(409, 'Die Senderliste ist noch nicht verfügbar.');
+  const station = available.find(entry => entry.name.normalize() === preset.name.normalize());
+  if (!station) error(409, 'Der Sender fehlt in der aktuellen Suchlaufliste. Bearbeite die Kachel.');
   switching = true;
   try {
-    const verified = await tune(station.dabIndex);
-    selected = station;
+    const verified = await tune(station.index);
+    selected = { id: preset.id, ...station };
     confirmation = demo ? 'simulated' : verified ? 'acknowledged' : 'sent';
     revision += 1;
   } catch (failure) {
@@ -74,6 +98,34 @@ async function selection(req, res) {
   json(res, 200, status());
 }
 
+async function startScan(req, res) {
+  await readJson(req);
+  if (demo || !dataDirectory) error(409, 'Für den Suchlauf ist ein Monkeyboard mit freigegebenen Statusdateien erforderlich.');
+  if (switching || scanning) error(409, 'Das Monkeyboard ist bereits beschäftigt.');
+  scanning = true;
+  scanError = null;
+  selected = null;
+  confirmation = null;
+  revision += 1;
+  scanMonkeyboard(controlPort).catch(failure => {
+    console.error('DAB-Suchlauf:', failure.message);
+    scanError = 'Der Suchlauf konnte nicht bestätigt werden.';
+  }).finally(() => { scanning = false; });
+  json(res, 202, status());
+}
+
+async function updatePreset(req, res, id) {
+  const values = validatePreset(await readJson(req, 180000));
+  const preset = presets.entries().find(entry => entry.id === id);
+  if (!preset) error(404, 'Unbekannter Programmplatz.');
+  if (!values) error(400, 'Sendername, Farbe oder Logo ist ungültig. Logos dürfen maximal 128 KiB groß sein.');
+  if (values.name !== preset.name && !catalog()?.some(entry => entry.name === values.name)) {
+    error(409, 'Der gewählte Sender ist in der aktuellen Suchlaufliste nicht verfügbar.');
+  }
+  presets.update(id, values);
+  json(res, 200, presets.entries());
+}
+
 function demoAudio(station) {
   const rate = 16000, frames = rate * 2, size = frames * 4;
   const wave = Buffer.alloc(44 + size);
@@ -81,7 +133,7 @@ function demoAudio(station) {
   wave.writeUInt32LE(16, 16); wave.writeUInt16LE(1, 20); wave.writeUInt16LE(2, 22);
   wave.writeUInt32LE(rate, 24); wave.writeUInt32LE(rate * 4, 28);
   wave.writeUInt16LE(4, 32); wave.writeUInt16LE(16, 34); wave.write('data', 36); wave.writeUInt32LE(size, 40);
-  const frequency = 330 + stations.indexOf(station) * 55;
+  const frequency = 330 + presets.demoCatalog().findIndex(entry => entry.index === station.index) * 55;
   for (let frame = 0; frame < frames; frame++) {
     const envelope = Math.min(1, frame / 400, (frames - frame) / 400);
     const sample = Math.round(envelope * 2700 * Math.sin(2 * Math.PI * frequency * frame / rate));
@@ -113,9 +165,19 @@ async function route(req, res) {
     await selection(req, res);
     return;
   }
+  if (req.method === 'POST' && path === '/api/radio/scan') return startScan(req, res);
+  const presetId = /^\/api\/radio\/presets\/([a-z0-9-]{1,24})$/.exec(path)?.[1];
+  if (req.method === 'PUT' && presetId) return updatePreset(req, res, presetId);
   if (req.method !== 'GET') error(405, 'Methode nicht unterstützt.');
+  if (path === '/api/radio/presets') return json(res, 200, presets.entries());
+  if (path === '/api/radio/catalog') return json(res, 200, { stations: catalog() });
+  if (path === '/radio-presets.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css; charset=utf-8' });
+    res.end(presets.entries().map(({ color }, index) => '.tile[data-slot="' + index + '"] { --tile-color: ' + color + '; }').join('\n'));
+    return;
+  }
   if (path === '/api/health') return json(res, 200, { ok: true, mode: status().mode });
-  if (path === '/api/radio/stations') return json(res, 200, stations.map(({ id, name }) => ({ id, name })));
+  if (path === '/api/radio/stations') return json(res, 200, presets.entries().map(({ id, name }) => ({ id, name })));
   if (path === '/api/radio/status') return json(res, 200, status());
   if (path === streamPath) {
     if (!selected) error(409, 'Wähle zuerst ein Programm.');
@@ -134,7 +196,7 @@ async function route(req, res) {
 const server = createServer({ headersTimeout: 10000, requestTimeout: 15000 }, (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'none'");
+  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'none'");
   route(req, res).catch(failure => {
     if (!res.headersSent && !res.destroyed) {
       json(res, failure.status || 500, { error: failure.status ? failure.message : 'Interner Fehler.' });

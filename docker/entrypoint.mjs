@@ -50,9 +50,11 @@ async function waitForIcecast() {
 }
 
 try {
+  const radioEnvironment = { ...process.env };
   if (process.env.RADIO_MODE !== 'demo') {
     const helper = '/opt/monkeyboard/start';
     const runtime = await mkdtemp(join(tmpdir(), 'audiocontainer-'));
+    radioEnvironment.MONKEYBOARD_DATA_DIR = await mkdtemp(join(tmpdir(), 'monkeyboard.'));
     await access(helper, constants.X_OK).catch(() => {
       throw new Error('Ausführbarer Monkeyboard-Launcher fehlt unter monkeyboard/start.');
     });
@@ -67,7 +69,7 @@ try {
       .replace('__RUNTIME_DIR__', runtime);
     await writeFile(sourceFile, sourcePassword, { mode: 0o600 });
     await writeFile(configFile, config, { mode: 0o600 });
-    run('Monkeyboard', helper, []);
+    run('Monkeyboard', helper, [], radioEnvironment);
     run('Icecast', 'icecast2', ['-c', configFile]);
     await waitForIcecast();
     if (!stopping) {
@@ -76,7 +78,7 @@ try {
       });
     }
   }
-  if (!stopping) run('Radio-API', process.execPath, [fileURLToPath(new URL('../server.mjs', import.meta.url))]);
+  if (!stopping) run('Radio-API', process.execPath, [fileURLToPath(new URL('../server.mjs', import.meta.url))], radioEnvironment);
 } catch (error) {
   console.error(error.message);
   stop(1);

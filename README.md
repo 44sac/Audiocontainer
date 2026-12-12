@@ -32,7 +32,7 @@ Erwartet wird `{"ok":true,"mode":"demo"}` oder im Hardwarebetrieb `{"ok":true,"m
 ### Docker mit Monkeyboard DAB Pro an USB 1-1
 
 1. Stelle sicher, dass der **Docker-Host** das Monkeyboard als `/dev/ttyACM0` und die **TerraTec AUREON 5.1 USB MKII** als ALSA-Aufnahmegerät erkennt. Läuft Docker in einem Gast, müssen beide Geräte zuvor dort sichtbar sein. Verbinde den analogen Monkeyboard-Ausgang mit dem Stereo-Line-In der TerraTec und prüfe das Signal wie unten beschrieben.
-2. Kopiere `docker.env.example` nach `.env` und `stations.example.json` nach `stations.json`. Setze die fünf echten DAB-Indizes. Ermittle die numerischen Gerätegruppen mit `stat -c '%g %n' /dev/ttyACM0 /dev/snd/controlC* /dev/snd/pcm*c` und trage in `.env` die passenden GIDs als `RADIO_TTY_GID` und `RADIO_AUDIO_GID` ein. Verwende für `ALSA_DEVICE` dieselbe TerraTec-Kennung wie bei der erfolgreichen Probeaufnahme.
+2. Kopiere `docker.env.example` nach `.env` und `stations.example.json` nach `stations.json`. Die Datei dient als Vorlage für die fünf Kacheln. Die Zuordnung zu Sendern kannst du anschließend im Browser ändern. Ermittle die numerischen Gerätegruppen mit `stat -c '%g %n' /dev/ttyACM0 /dev/snd/controlC* /dev/snd/pcm*c` und trage in `.env` die passenden GIDs als `RADIO_TTY_GID` und `RADIO_AUDIO_GID` ein. Verwende für `ALSA_DEVICE` dieselbe TerraTec-Kennung wie bei der erfolgreichen Probeaufnahme.
 3. Baue die Sendersteuerung für **DAB Pro** mit der Herstellerbibliothek `ubuntupc_keystone.tgz`. Die Downloads und den Build-Befehl findest du in der [Monkeyboard-Anleitung](monkeyboard/README.md). Der Launcher `monkeyboard/start` wird über `/opt/monkeyboard` eingebunden.
 4. Für den Zugriff aus dem LAN setze `RADIO_PUBLISH_IP` in `.env` auf die private IP des Docker-Hosts. Jeder Client mit Zugriff auf Port 9910 kann den Sender wechseln. Beschränke den Port per Firewall auf die vorgesehenen Clients im LAN. Icecast und die Sendersteuerung bleiben im Container auf Loopback.
 
@@ -42,7 +42,11 @@ Erwartet wird `{"ok":true,"mode":"demo"}` oder im Hardwarebetrieb `{"ok":true,"m
        docker compose -f compose.yaml -f compose.hardware.yaml up -d --build
        docker compose -f compose.yaml -f compose.hardware.yaml logs -f
 
-Rufe die Testseite wie oben über die LAN-Adresse des Dienstes auf. Sobald ein Programm gewählt ist und FFmpeg Audio liefert, steht der Stream unter `/radio/live.mp3` bereit. Für die Funktionsprüfung muss ein Programm tatsächlich hörbar sein.
+Öffne **DAB-Monkeyboard** über die LAN-Adresse des Dienstes. Unter den fünf Kacheln steht die Suchlaufliste. Über **Suchlauf starten** liest du die Sender erneut ein. Über **Bearbeiten** wählst du einen Sender aus der Liste und kannst Kachelfarbe und Senderlogo speichern. Unterstützt sind PNG, JPEG und WebP bis 128 KiB. Docker speichert die Kacheln im Volume `radio-config`.
+
+Bei einem Update halte den Hardware-Container an und baue die Monkeyboard-Steuerung mit den bereits heruntergeladenen Herstellerarchiven neu, bevor du den Container mit `up -d --build` startest. [Build-Anleitung für DAB Pro](monkeyboard/README.md)
+
+Der Audiocontainer speichert die Senderzuordnung nach Namen. Beim Antippen ermittelt er den aktuellen DAB-Index aus der Senderliste. Bei identischen Namen wird der erste Eintrag der Liste gewählt. Nach der Senderwahl zeigt die Seite Sendername, DAB-Bitrate und Feldstärke in Prozent an. Sobald FFmpeg Audio liefert, steht der Stream unter `/radio/live.mp3` bereit.
 
 ### TerraTec AUREON 5.1 USB MKII als Aufnahmegerät
 
@@ -134,7 +138,7 @@ Beispiel für einen Debian-LXC mit systemd. Das Projekt nach `/opt/audiocontaine
     sudo install -d -m 0750 -o root -g audiocontainer /etc/audiocontainer
     sudo install -m 0640 -o root -g audiocontainer deploy/radio.env.example /etc/audiocontainer/radio.env
 
-In `/etc/audiocontainer/radio.env` insbesondere den ALSA-Gerätenamen anpassen. Icecast2 in seiner Paketkonfiguration auf Loopback und Port 8000 binden. Quell- und Admin-Passwörter setzen. Das Quellpasswort für den Benutzer `source` zusätzlich in `/etc/audiocontainer/source.secret` hinterlegen, Eigentümer `root:audiocontainer`, Dateimodus 0640. Icecast und den Monkeyboard-Steuerdienst im LXC halten. [Icecast-Grundeinrichtung](https://icecast.org/docs/icecast-trunk/basic_setup/)
+In `/etc/audiocontainer/radio.env` insbesondere den ALSA-Gerätenamen anpassen. Setze `MONKEYBOARD_DATA_DIR` im Monkeyboard-Dienst und in `radio.env` auf dasselbe Verzeichnis. Der Monkeyboard-Dienst benötigt dort Schreibzugriff und die API Lesezugriff auf `list.txt`, `rate.txt` und `strength.txt`. Icecast2 in seiner Paketkonfiguration auf Loopback und Port 8000 binden. Quell- und Admin-Passwörter setzen. Das Quellpasswort für den Benutzer `source` zusätzlich in `/etc/audiocontainer/source.secret` hinterlegen, Eigentümer `root:audiocontainer`, Dateimodus 0640. Icecast und den Monkeyboard-Steuerdienst im LXC halten. [Icecast-Grundeinrichtung](https://icecast.org/docs/icecast-trunk/basic_setup/)
 
     sudo install -m 0644 deploy/audiocontainer*.service /etc/systemd/system/
     sudo systemctl daemon-reload

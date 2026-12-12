@@ -6,6 +6,8 @@ After=network.target
 Type=simple
 User=audiocontainer
 WorkingDirectory=/opt/audiocontainer
+StateDirectory=audiocontainer
+Environment=RADIO_CONFIG_DIR=/var/lib/audiocontainer
 EnvironmentFile=/etc/audiocontainer/radio.env
 ExecStart=/usr/bin/node /opt/audiocontainer/server.mjs
 Restart=on-failure

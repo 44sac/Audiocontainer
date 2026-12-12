@@ -9,8 +9,10 @@ RUN apt-get update \
     fi \
     && rm -rf /var/lib/apt/lists/*
 
+RUN install -d -o node -g node -m 0750 /var/lib/audiocontainer \
+    && install -o node -g node -m 0640 /dev/null /var/lib/audiocontainer/.keep
 WORKDIR /app
-COPY --chown=node:node server.mjs receiver.mjs stations.example.json ./
+COPY --chown=node:node server.mjs receiver.mjs stations.mjs stations.example.json ./
 COPY --chown=node:node public ./public
 COPY --chown=node:node deploy/capture.sh docker/entrypoint.mjs docker/icecast.xml ./docker/
 

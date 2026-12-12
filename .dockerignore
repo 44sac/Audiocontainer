@@ -1,6 +1,7 @@
 *
 !server.mjs
 !receiver.mjs
+!stations.mjs
 !stations.example.json
 !public/
 !public/**

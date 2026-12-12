@@ -3,18 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Audiocontainer</title>
+  <title>DAB-Monkeyboard</title>
   <link rel="stylesheet" href="/radio.css">
+  <link id="tile-colors" rel="stylesheet" href="/radio-presets.css">
   <script type="module" src="/radio.js"></script>
 </head>
 <body>
   <main>
-    <h1>Audiocontainer</h1>
+    <h1>DAB-Monkeyboard</h1>
     <section aria-label="Programmwahl">
       <div id="programmes" class="programmes"></div>
       <p id="status" role="status">Programmplätze werden geladen …</p>
+      <p id="signal" class="muted small" hidden></p>
       <audio id="audio" controls preload="none" aria-label="Radio"></audio>
     </section>
+    <section class="catalog" aria-labelledby="catalog-title">
+      <header class="section-header">
+        <h2 id="catalog-title">Senderliste</h2>
+        <button id="scan" type="button" disabled>Suchlauf starten</button>
+      </header>
+      <p id="catalog-status" class="muted small" role="status"></p>
+      <table id="catalog-table" hidden>
+        <thead><tr><th scope="col">Index</th><th scope="col">Sender</th></tr></thead>
+        <tbody id="catalog-rows"></tbody>
+      </table>
+    </section>
   </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="preset-form">
+      <h2 id="editor-title">Kachel bearbeiten</h2>
+      <label for="station">Sender aus der Suchlaufliste</label>
+      <select id="station" required></select>
+      <label for="color">Kachelfarbe</label>
+      <input id="color" type="color">
+      <label for="logo">Senderlogo (PNG, JPEG oder WebP, max. 128 KiB)</label>
+      <input id="logo" type="file" accept="image/png,image/jpeg,image/webp">
+      <label id="remove-logo-option"><input id="remove-logo" type="checkbox"> Vorhandenes Logo entfernen</label>
+      <p id="editor-status" class="small" role="status"></p>
+      <div class="form-actions">
+        <button id="cancel" type="button">Abbrechen</button>
+        <button id="save" type="submit">Speichern</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
