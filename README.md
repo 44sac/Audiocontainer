@@ -86,6 +86,12 @@ docker compose -f compose.yaml -f compose.hardware.yaml \
   exec audiocontainer amixer -c Aureon51MkII sget Line
 ```
 
+### Internetstream auf der sechsten Kachel
+
+Öffne **Bearbeiten** an der Kachel **Internet-Stream**. Trage einen Namen und die direkte HTTP- oder HTTPS-Adresse eines Audiostreams ein, beispielsweise die MP3-Stream-URL eines Senders. Farbe und ein eigenes Logo sind optional. Du kannst die Adresse wieder löschen, um die Kachel zu deaktivieren.
+
+Der Browser spielt den Stream direkt ab, unabhängig vom DAB-Empfänger. Die URL muss im Browser erreichbar sein und ein unterstütztes Audioformat liefern. Verwende bei einer per HTTPS geöffneten Oberfläche nach Möglichkeit auch eine HTTPS-Stream-Adresse. Die Kachel wird zusammen mit den DAB-Kacheln im Docker-Volume gespeichert.
+
 ## Ohne Hardware ausprobieren
 
 Mit Node.js 24 im Projektordner starten. Der Demomodus erzeugt fünf verschiedene kurze Testtöne.

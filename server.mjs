@@ -77,7 +77,7 @@ async function readJson(req, limit = 1024) {
 
 async function selection(req, res) {
   const input = await readJson(req);
-  const preset = presets.entries().find(entry => entry.id === input?.id);
+  const preset = presets.entries().find(entry => entry.id === input?.id && entry.streamUrl === undefined);
   if (!preset) error(404, 'Unbekannter Programmplatz.');
   if (switching || scanning) error(409, 'Das Monkeyboard ist bereits beschäftigt.');
   const available = catalog();
@@ -122,11 +122,15 @@ async function startScan(req, res) {
 }
 
 async function updatePreset(req, res, id) {
-  const values = validatePreset(await readJson(req, 180000));
+  const input = await readJson(req, 180000);
   const preset = presets.entries().find(entry => entry.id === id);
   if (!preset) error(404, 'Unbekannter Programmplatz.');
-  if (!values) error(400, 'Sendername, Farbe oder Logo ist ungültig. Logos dürfen maximal 128 KiB groß sein.');
-  if (values.name !== preset.name && !catalog()?.some(entry => entry.name === values.name)) {
+  const internet = preset.streamUrl !== undefined;
+  const values = validatePreset(input, internet);
+  if (!values) error(400, internet
+    ? 'Prüfe Name, Farbe, Logo und die HTTP- oder HTTPS-Adresse des Streams.'
+    : 'Sendername, Farbe oder Logo ist ungültig. Logos dürfen maximal 128 KiB groß sein.');
+  if (!internet && values.name !== preset.name && !catalog()?.some(entry => entry.name === values.name)) {
     error(409, 'Der gewählte Sender ist in der aktuellen Suchlaufliste nicht verfügbar.');
   }
   presets.update(id, values);
@@ -184,7 +188,7 @@ async function route(req, res) {
     return;
   }
   if (path === '/api/health') return json(res, 200, { ok: true, mode: status().mode });
-  if (path === '/api/radio/stations') return json(res, 200, presets.entries().map(({ id, name }) => ({ id, name })));
+  if (path === '/api/radio/stations') return json(res, 200, presets.entries().filter(entry => entry.streamUrl === undefined).map(({ id, name }) => ({ id, name })));
   if (path === '/api/radio/status') return json(res, 200, status());
   if (path === streamPath) {
     if (!selected) error(409, 'Wähle zuerst ein Programm.');
@@ -203,7 +207,7 @@ async function route(req, res) {
 const server = createServer({ headersTimeout: 10000, requestTimeout: 15000 }, (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; img-src data: https://images.squarespace-cdn.com; connect-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'none'");
+  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; img-src data: https://images.squarespace-cdn.com; connect-src 'self'; media-src 'self' https: http:; frame-ancestors 'none'; base-uri 'none'");
   route(req, res).catch(failure => {
     if (!res.headersSent && !res.destroyed) {
       json(res, failure.status || 500, { error: failure.status ? failure.message : 'Interner Fehler.' });

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>DAB-Monkeyboard</title>
   <link rel="stylesheet" href="/radio.css">
   <link id="tile-colors" rel="stylesheet" href="/radio-presets.css">
@@ -29,8 +30,16 @@
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="preset-form">
       <h2 id="editor-title">Kachel bearbeiten</h2>
-      <label for="station">Sender aus der Suchlaufliste</label>
-      <select id="station" required></select>
+      <div id="dab-fields" class="editor-fields">
+        <label for="station">Sender aus der Suchlaufliste</label>
+        <select id="station" required></select>
+      </div>
+      <div id="internet-fields" class="editor-fields" hidden>
+        <label for="internet-name">Name</label>
+        <input id="internet-name" type="text" maxlength="160" required disabled>
+        <label for="stream-url">Stream-Adresse (HTTP oder HTTPS)</label>
+        <input id="stream-url" type="url" maxlength="2048" placeholder="https://…" disabled>
+      </div>
       <label for="color">Kachelfarbe</label>
       <input id="color" type="color">
       <label for="logo">Senderlogo (PNG, JPEG oder WebP, max. 128 KiB)</label>

@@ -30,12 +30,24 @@ function validLogo(value) {
   return data.length >= 12 && data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP';
 }
 
-export function validatePreset(input) {
+export function validatePreset(input, internet = false) {
   if (!validName(input?.name) || typeof input.color !== 'string'
       || !/^#[0-9a-f]{6}$/i.test(input.color) || !validLogo(input.logo)
       || (input.logoHidden !== undefined && typeof input.logoHidden !== 'boolean')) return null;
-  return { name: input.name, color: input.color.toLowerCase(), logo: input.logo,
+  const preset = { name: input.name, color: input.color.toLowerCase(), logo: input.logo,
     logoHidden: !input.logo && input.logoHidden === true };
+  if (!internet) return preset;
+  if (typeof input.streamUrl !== 'string' || input.streamUrl.length > 2048) return null;
+  const streamUrl = input.streamUrl.trim();
+  if (!streamUrl) return { ...preset, streamUrl: '' };
+  if (!/^https?:\/\//i.test(streamUrl) || /[\u0000-\u0020\u007f]/.test(streamUrl)) return null;
+  try {
+    const url = new URL(streamUrl);
+    if (url.username || url.password) return null;
+    return { ...preset, streamUrl: url.href };
+  } catch {
+    return null;
+  }
 }
 
 export function createPresetStore(demo) {
@@ -49,14 +61,26 @@ export function createPresetStore(demo) {
   }
   const path = resolve(configRoot, demo ? 'demo-presets.json' : 'presets.json');
   const saved = readText(path);
-  let entries = seed.map(({ id, name }) => ({ id, name, color: '#245b66', logo: '', logoHidden: false }));
+  const defaults = { color: '#245b66', logo: '', logoHidden: false };
+  const ids = new Set(seed.map(({ id }) => id));
+  let internetId = 'internet';
+  for (let suffix = 2; ids.has(internetId); suffix++) internetId = 'internet-' + suffix;
+  let internet = { id: internetId, name: 'Internet-Stream', ...defaults, streamUrl: '' };
+  let entries = seed.map(({ id, name }) => ({ id, name, ...defaults }));
   if (saved !== null) {
     const data = JSON.parse(saved);
-    const valid = Array.isArray(data) && data.length === entries.length && entries.every(({ id }, index) =>
-      data[index]?.id === id && validatePreset(data[index]));
+    const dabCount = entries.length;
+    const valid = Array.isArray(data) && (data.length === dabCount || data.length === dabCount + 1)
+      && entries.every(({ id }, index) => data[index]?.id === id && validatePreset(data[index]));
     if (!valid) throw new Error('Die gespeicherten Programmplätze sind ungültig.');
-    entries = data.map(item => ({ id: item.id, ...validatePreset(item) }));
+    entries = data.slice(0, dabCount).map(item => ({ id: item.id, ...validatePreset(item) }));
+    if (data.length > dabCount) {
+      const values = validatePreset(data[dabCount], true);
+      if (data[dabCount]?.id !== internetId || !values) throw new Error('Die gespeicherte Internet-Kachel ist ungültig.');
+      internet = { id: internetId, ...values };
+    }
   }
+  entries.push(internet);
   return {
     entries: () => entries,
     demoCatalog: () => seed.map(({ name, dabIndex }) => ({ name, index: dabIndex })),

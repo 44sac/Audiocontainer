@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -20,6 +20,11 @@ test('Senderwahl ohne Token, Suchlauf, Kachelspeicherung und Demo-Audio', { time
   const work = mkdtempSync(join(tmpdir(), 'audiocontainer-test-'));
   const board = join(work, 'board');
   mkdirSync(board);
+  const config = join(work, 'config');
+  mkdirSync(config);
+  const oldPresets = JSON.parse(readFileSync(join(root, 'stations.example.json'), 'utf8'))
+    .map(({ id, name }) => ({ id, name, color: '#245b66', logo: '', logoHidden: false }));
+  writeFileSync(join(config, 'presets.json'), JSON.stringify(oldPresets));
   const writeBoard = (file, value) => writeFileSync(join(board, file), value);
   writeBoard('list.txt', '7 SWR3\n13 DLF\n');
   let lastCommand;
@@ -107,7 +112,19 @@ test('Senderwahl ohne Token, Suchlauf, Kachelspeicherung und Demo-Audio', { time
   assert.match(html, /<h1>DAB-Monkeyboard<\/h1>/);
   assert.match(html, /<details class="catalog">/);
   assert.doesNotMatch(html, /id="token"|id="scan"/);
-  assert.equal((await read('presets')).length, 5);
+  const initial = await read('presets');
+  assert.equal(initial.length, 6);
+  assert.deepEqual(initial.slice(0, 5), oldPresets);
+  const internetId = initial[5].id;
+  assert.equal(initial[5].streamUrl, '');
+  assert.equal((await read('stations')).length, 5);
+  assert.equal((await put('station', 'POST', { id: internetId })).status, 404);
+  const internet = { name: 'Webradio', color: '#aabbcc', logo: '', streamUrl: 'https://radio.example/live.mp3' };
+  const path = 'presets/' + internetId;
+  assert.equal((await put(path, 'PUT', { ...internet, streamUrl: 'javascript:alert(1)' })).status, 400);
+  assert.equal((await put(path, 'PUT', { ...internet, streamUrl: 'http://user:pass@radio.example/live' })).status, 400);
+  assert.equal((await put(path, 'PUT', internet, { 'Sec-Fetch-Site': 'cross-site' })).status, 403);
+  assert.equal((await put(path, 'PUT', internet)).status, 200);
   assert.deepEqual((await read('catalog')).stations, [{ index: 7, name: 'SWR3' }, { index: 13, name: 'DLF' }]);
   assert.equal((await select({ 'Sec-Fetch-Site': 'cross-site' })).status, 403);
   assert.equal(lastCommand, undefined);
@@ -146,7 +163,11 @@ test('Senderwahl ohne Token, Suchlauf, Kachelspeicherung und Demo-Audio', { time
 
   await stop();
   await start('hardware');
-  assert.deepEqual((await read('presets'))[0], { id: 'p1', ...preset, logoHidden: false });
+  const restored = await read('presets');
+  assert.deepEqual(restored[0], { id: 'p1', ...preset, logoHidden: false });
+  assert.deepEqual(restored[5], { id: internetId, ...internet, logoHidden: false });
+  assert.equal((await put(path, 'PUT', { ...internet, streamUrl: '' })).status, 200);
+  assert.equal((await read('presets'))[5].streamUrl, '');
   assert.equal((await select()).status, 200);
   assert.equal(lastCommand, '42');
 

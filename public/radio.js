@@ -6,6 +6,8 @@ const audio = get('audio');
 const catalogStatus = get('catalog-status');
 const editor = get('editor');
 const station = get('station');
+const internetName = get('internet-name');
+const streamUrl = get('stream-url');
 const logo = get('logo');
 const removeLogo = get('remove-logo');
 const editorStatus = get('editor-status');
@@ -16,6 +18,10 @@ let catalogKey;
 let current = null;
 let editing = null;
 let busy = false;
+let internetPlayback = null;
+
+const isInternet = preset => preset.streamUrl !== undefined;
+const editorName = () => isInternet(editing) ? internetName.value.trim() : station.value;
 
 const logoCatalog = new Map();
 const logoKey = name => name.normalize('NFKD').toLowerCase().replace(/\+/g, 'plus').replace(/[^a-z0-9]/g, '');
@@ -100,13 +106,15 @@ function renderStatus() {
   Array.from(programmes.children).forEach((tile, index) => {
     const preset = presets[index];
     const play = tile.firstElementChild;
-    const available = names.has(preset.name.normalize());
-    play.disabled = !available || Boolean(changing);
-    play.title = available ? '' : 'Sender fehlt in der Suchlaufliste';
-    play.setAttribute('aria-pressed', String(current?.selected === preset.id
-      && current.signal?.name.normalize() === preset.name.normalize()));
+    const internet = isInternet(preset);
+    const available = internet ? Boolean(preset.streamUrl) : names.has(preset.name.normalize());
+    play.disabled = !available || Boolean(internet ? busy : changing);
+    play.title = available ? '' : internet ? 'Stream-Adresse unter Bearbeiten eintragen' : 'Sender fehlt in der Suchlaufliste';
+    const active = internetPlayback ? internetPlayback.id === preset.id : current?.selected === preset.id
+      && current.signal?.name.normalize() === preset.name.normalize();
+    play.setAttribute('aria-pressed', String(active));
   });
-  const info = current?.signal;
+  const info = internetPlayback ? null : current?.signal;
   signal.hidden = !info;
   signal.textContent = info ? [
     info.name,
@@ -118,12 +126,16 @@ function renderStatus() {
       : catalog.length ? catalog.length + ' Sender' : 'Keine Sender gefunden.');
 }
 
+function clearAudio() {
+  audio.pause();
+  audio.removeAttribute('src');
+  audio.load();
+}
+
 function applyStatus(next) {
   if (current && next.revision < current.revision) return;
-  if (next.scanning && !current?.scanning) {
-    audio.pause();
-    audio.removeAttribute('src');
-    audio.load();
+  if (!internetPlayback && next.scanning && !current?.scanning) {
+    clearAudio();
     status.textContent = 'Nach dem Suchlauf ein Programm wählen.';
   }
   current = next;
@@ -146,22 +158,41 @@ function streamFrom(next) {
   audio.src = next.streamPath + '?rev=' + next.revision;
 }
 
+function playAudio() {
+  const stream = audio.src;
+  audio.play().catch(failure => {
+    if (audio.src !== stream) return;
+    if (failure.name === 'NotAllowedError') status.textContent = 'Wiedergabe antippen.';
+    else if (failure.name !== 'AbortError') status.textContent = 'Stream derzeit nicht abspielbar.';
+  });
+}
+
+audio.addEventListener('error', () => {
+  if (audio.getAttribute('src')) status.textContent = 'Stream derzeit nicht abspielbar.';
+});
+
 async function select(preset) {
+  if (isInternet(preset)) {
+    if (!preset.streamUrl) return;
+    internetPlayback = preset;
+    audio.loop = false;
+    audio.src = preset.streamUrl;
+    status.textContent = preset.name;
+    renderStatus();
+    playAudio();
+    return;
+  }
   busy = true;
   renderStatus();
   status.textContent = 'Senderwechsel läuft …';
   try {
     const next = await api('station', 'POST', { id: preset.id });
+    internetPlayback = null;
     applyStatus(next);
     streamFrom(next);
     status.textContent = next.mode === 'demo' ? 'Testton'
       : next.confirmation === 'sent' ? 'Umschaltbefehl gesendet' : '';
-    const stream = audio.src;
-    audio.play().catch(failure => {
-      if (audio.src !== stream) return;
-      if (failure.name === 'NotAllowedError') status.textContent = 'Wiedergabe antippen.';
-      else if (failure.name !== 'AbortError') status.textContent = 'Stream derzeit nicht abspielbar.';
-    });
+    playAudio();
   } catch (failure) {
     status.textContent = failure.message;
   } finally {
@@ -175,24 +206,36 @@ function openEditor(preset) {
   get('preset-form').reset();
   editorStatus.textContent = '';
   get('color').value = preset.color;
-  const names = new Set((catalog ?? []).map(({ name }) => name));
-  const options = Array.from(names, name => new Option(name, name));
-  if (!names.has(preset.name)) options.unshift(new Option(preset.name + ' (nicht gefunden)', preset.name));
-  station.replaceChildren(...options);
-  station.value = preset.name;
+  const internet = isInternet(preset);
+  get('dab-fields').hidden = internet;
+  get('internet-fields').hidden = !internet;
+  station.disabled = internet;
+  internetName.disabled = !internet;
+  streamUrl.disabled = !internet;
+  if (internet) {
+    internetName.value = preset.name;
+    streamUrl.value = preset.streamUrl;
+  } else {
+    const names = new Set((catalog ?? []).map(({ name }) => name));
+    const options = Array.from(names, name => new Option(name, name));
+    if (!names.has(preset.name)) options.unshift(new Option(preset.name + ' (nicht gefunden)', preset.name));
+    station.replaceChildren(...options);
+    station.value = preset.name;
+  }
   syncLogoChoice();
   editor.showModal();
 }
 
 function syncLogoChoice() {
-  const sameStation = station.value === editing.name;
+  const sameStation = isInternet(editing) || editorName() === editing.name;
   removeLogo.checked = sameStation && editing.logoHidden;
   renderLogoChoice();
 }
 
 function renderLogoChoice() {
-  const chosen = logoCatalog.get(logoKey(station.value));
-  const hasManualLogo = station.value === editing.name && Boolean(editing.logo);
+  const name = editorName();
+  const chosen = logoCatalog.get(logoKey(name));
+  const hasManualLogo = (isInternet(editing) || name === editing.name) && Boolean(editing.logo);
   const hasUpload = Boolean(logo.files[0]);
   removeLogo.disabled = hasUpload;
   get('remove-logo-option').hidden = !chosen && !hasManualLogo;
@@ -200,6 +243,7 @@ function renderLogoChoice() {
 }
 
 station.addEventListener('change', syncLogoChoice);
+internetName.addEventListener('input', renderLogoChoice);
 logo.addEventListener('change', renderLogoChoice);
 removeLogo.addEventListener('change', renderLogoChoice);
 
@@ -222,18 +266,31 @@ get('preset-form').addEventListener('submit', async event => {
   save.disabled = true;
   editorStatus.textContent = '';
   try {
-    const name = station.value;
+    const name = editorName();
     const upload = logo.files[0];
     const hidden = !upload && removeLogo.checked;
-    const previousLogo = name === preset.name && !hidden ? preset.logo : '';
+    const previousLogo = (isInternet(preset) || name === preset.name) && !hidden ? preset.logo : '';
     const image = upload ? await readLogo(upload) : previousLogo;
-    presets = await api('presets/' + preset.id, 'PUT', {
-      name, color: get('color').value, logo: image, logoHidden: hidden
-    });
+    const values = { name, color: get('color').value, logo: image, logoHidden: hidden };
+    if (isInternet(preset)) values.streamUrl = streamUrl.value.trim();
+    presets = await api('presets/' + preset.id, 'PUT', values);
+    const index = presets.findIndex(entry => entry.id === preset.id);
+    if (internetPlayback?.id === preset.id) {
+      const updated = presets[index];
+      if (internetPlayback.streamUrl !== updated.streamUrl) {
+        clearAudio();
+        internetPlayback = null;
+        if (current?.signal) streamFrom(current);
+        status.textContent = current?.signal ? '' : 'Wähle ein Programm.';
+      } else {
+        internetPlayback = updated;
+        status.textContent = updated.name;
+      }
+    }
     get('tile-colors').href = '/radio-presets.css?v=' + Date.now();
     editor.close();
     renderTiles();
-    programmes.children[presets.findIndex(entry => entry.id === preset.id)].lastElementChild.focus();
+    programmes.children[index].lastElementChild.focus();
   } catch (failure) {
     editorStatus.textContent = failure.message;
   } finally {
