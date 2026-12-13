@@ -13,9 +13,13 @@ button:disabled { opacity: .6; cursor: default; }
 :focus-visible { outline: 3px solid #9de8db; outline-offset: 3px; }
 .programmes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .75rem; }
 .tile { display: grid; grid-template-rows: 1fr auto; min-width: 0; }
-.programme { display: grid; align-content: center; justify-items: center; gap: .55rem; min-height: 6rem; background: color-mix(in srgb, var(--tile-color, #245b66) 28%, #15262b); border-top: .45rem solid var(--tile-color, #245b66); font-weight: 650; overflow-wrap: anywhere; }
-.programme[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #96e5d6; }
-.programme img { display: block; width: 3.5rem; height: 2.4rem; object-fit: contain; }
+.programme { display: grid; align-content: center; justify-items: center; min-height: 6rem; background: #22282b; border-color: #3e474b; font-weight: 650; overflow-wrap: anywhere; }
+.programme[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--tile-color, #245b66) 28%, #15262b);
+  border-color: var(--tile-color, #245b66);
+  box-shadow: inset 0 0 0 2px var(--tile-color, #245b66);
+}
+.programme img { display: block; width: min(100%, 5rem); height: 3.6rem; object-fit: contain; }
 .edit { margin-top: .35rem; justify-self: center; font-size: .8rem; background: transparent; padding: .2rem .55rem; }
 audio { width: 100%; }
 #signal { margin: .2rem 0 .45rem; }

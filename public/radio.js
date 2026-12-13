@@ -51,17 +51,22 @@ function renderTiles() {
     play.type = 'button';
     play.className = 'programme';
     play.setAttribute('aria-pressed', 'false');
+    play.setAttribute('aria-label', preset.name);
+    const label = document.createElement('span');
+    label.textContent = preset.name;
     const imageUrl = preset.logoHidden ? '' : preset.logo || logoCatalog.get(logoKey(preset.name))?.image;
     if (imageUrl) {
       const image = document.createElement('img');
       image.alt = '';
       image.referrerPolicy = 'no-referrer';
-      image.addEventListener('error', () => image.remove(), { once: true });
+      label.hidden = true;
+      image.addEventListener('error', () => {
+        image.remove();
+        label.hidden = false;
+      }, { once: true });
       image.src = imageUrl;
       play.append(image);
     }
-    const label = document.createElement('span');
-    label.textContent = preset.name;
     play.append(label);
     play.addEventListener('click', () => select(preset));
 

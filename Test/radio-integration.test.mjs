@@ -105,7 +105,7 @@ test('Senderwahl ohne Token, Suchlauf, Kachelspeicherung und Demo-Audio', { time
   await start('hardware');
   const html = await (await get('/')).text();
   assert.match(html, /<h1>DAB-Monkeyboard<\/h1>/);
-  assert.match(html, /<details class="catalog" open>/);
+  assert.match(html, /<details class="catalog">/);
   assert.doesNotMatch(html, /id="token"|id="scan"/);
   assert.equal((await read('presets')).length, 5);
   assert.deepEqual((await read('catalog')).stations, [{ index: 7, name: 'SWR3' }, { index: 13, name: 'DLF' }]);

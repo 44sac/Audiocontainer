@@ -12,7 +12,9 @@ class Node {
   append(...children) { this.children.push(...children); }
   replaceChildren(...children) { this.children = children; }
   addEventListener(name, callback) { this.handlers[name] = callback; }
-  setAttribute() {}
+  attributes = {};
+  setAttribute(name, value) { this.attributes[name] = value; }
+  remove() { this.removed = true; }
   pause() {}
   focus() {}
   reset() {}
@@ -56,11 +58,15 @@ test('Senderlogos folgen der Kachelauswahl; Upload und Ausblenden haben Vorrang'
   new Script(readFileSync(new URL('radio.js', publicDirectory), 'utf8')).runInContext(context);
   await setImmediate();
   const tile = () => get('programmes').firstElementChild;
-  const image = () => tile().firstElementChild.firstElementChild.src;
+  const play = () => tile().firstElementChild;
+  const image = () => play().firstElementChild.src;
+  const label = () => play().lastElementChild;
   const open = () => tile().lastElementChild.handlers.click();
   const save = () => get('preset-form').handlers.submit({preventDefault(){}});
   const choose = name => {get('station').value=name; get('station').handlers.change();};
   assert.equal(image(),custom);
+  assert.equal(label().hidden,true);
+  assert.equal(play().attributes['aria-label'],'SWR 3');
   open();
   await save();
   assert.equal(payload.logo,custom);
@@ -81,6 +87,9 @@ test('Senderlogos folgen der Kachelauswahl; Upload und Ausblenden haben Vorrang'
   await save();
   assert.equal(payload.logoHidden,false);
   assert.equal(image(),swr.image);
+  play().firstElementChild.handlers.error();
+  assert.equal(play().firstElementChild.removed,true);
+  assert.equal(label().hidden,false);
   open();
   choose('Ohne Treffer');
   await save();
