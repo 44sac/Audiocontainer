@@ -1,4 +1,17 @@
 const get = id => document.getElementById(id);
+const clock = get('clock');
+const clockFormat = new Intl.DateTimeFormat('de-DE', {
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+});
+
+function updateClock() {
+  const time = clockFormat.format(new Date());
+  clock.textContent = time;
+  clock.dateTime = time;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
 const programmes = get('programmes');
 const status = get('status');
 const signal = get('signal');

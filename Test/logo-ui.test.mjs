@@ -58,12 +58,20 @@ test('Senderlogos folgen der Kachelauswahl; Upload und Ausblenden haben Vorrang'
     } else throw Error(path);
     return {ok:true,json:async()=>response};
   };
+  let now = new Date(2026, 11, 13, 9, 7, 42).getTime();
+  let tick;
   const context = createContext({
+    Date: class extends Date { constructor() { super(now); } },
+    setInterval(callback) { tick = callback; },
     document:{getElementById:get,createElement:()=>new Node()},
     fetch:mock, setTimeout:()=>{}, Option:class {constructor(text,value){Object.assign(this,{text,value});}}
   });
   new Script(readFileSync(new URL('radio.js', publicDirectory), 'utf8')).runInContext(context);
   await setImmediate();
+  assert.equal(get('clock').textContent, '09:07:42');
+  now += 1000;
+  tick();
+  assert.equal(get('clock').dateTime, '09:07:43');
   const tile = () => get('programmes').firstElementChild;
   const play = () => tile().firstElementChild;
   const image = () => play().firstElementChild.src;

@@ -2,7 +2,12 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { max-width: 62rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 3rem); }
-h1 { margin: 0 0 1.25rem; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; }
+.radio-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin-bottom: 1.25rem; }
+.radio-heading h1, .radio-heading time { margin: 0; font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; line-height: 1.15; }
+.radio-heading time { flex: 0 0 auto; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 680px) {
+  .radio-heading h1, .radio-heading time { font-size: clamp(1.05rem, 4.7vw, 2.3rem); }
+}
 h2 { margin: 0; font-size: 1.25rem; }
 .muted { color: #adcbcc; }
 .small { font-size: .86rem; }
